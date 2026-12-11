@@ -1,4 +1,5 @@
 import type { SpotlightPerson } from "../../../../types";
+import alumnusPhoto from "../../../../assets/images/spotlight/alumnus-of-the-month.jpg";
 import cadetPhoto from "../../../../assets/images/spotlight/cadet-of-the-month.jpg";
 
 // Update these each month. Leave a field out rather than guessing: empty fields are hidden.
@@ -7,7 +8,16 @@ export const SPOTLIGHTS: Record<"Alumnus" | "Cadet", SpotlightPerson> = {
     type: "Alumnus",
     slug: "alumnus-of-the-month",
     month: "December 2026",
-    comingSoon: true,
+    role: "Trainee Officer, MV Dark Knight 2",
+    photo: alumnusPhoto,
+    photoAlt: "NMU alumna in orange offshore coveralls at a ship's rail overlooking the water",
+    achievement:
+      "An NMU graduate building a career at sea, with hands-on experience aboard three offshore vessels and now sailing as a Trainee Officer on MV Dark Knight 2 in Nigeria's Bonga Oilfield.",
+    story: `During and after my studies at the Nigerian Maritime University (NMU), I gained practical experience working aboard three offshore vessels, comprising two Platform Supply Vessels (PSVs) and one Anchor Handling Tug Supply (AHTS) vessel.
+
+During my National Youth Service Corps (NYSC) programme, I worked in two capacities: as a part-time lecturer at Charkin Maritime Academy where I contributed to maritime education and knowledge development, and as a Crewing Assistant at HSMNG, gaining valuable exposure to crew management and administrative operations within the maritime industry.
+
+Following the completion of my NYSC programme and COC preparatory classes, I resumed sailing with MV DARK KNIGHT 2 as a Trainee Officer. The vessel operates primarily within the Bonga Oilfield, Nigeria, where I continue to gain valuable hands-on experience in offshore vessel operations and develop my professional competence as a deck officer.`,
   },
   Cadet: {
     type: "Cadet",

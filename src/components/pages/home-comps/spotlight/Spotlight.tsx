@@ -1,141 +1,113 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Quote, Share2, Sparkles, UserRound } from "lucide-react";
+import { ArrowRight, Award, Quote, Share2, Sparkles, UserRound } from "lucide-react";
 import styles from "./Spotlight.module.css";
 import { SPOTLIGHTS } from "./spotlightData";
 import { shareSpotlight } from "./shareSpotlight";
+import type { SpotlightPerson } from "../../../../types";
 
-type Tab = "Alumnus" | "Cadet";
-
-const ROTATE_MS = 2000;
-const TABS: Tab[] = ["Alumnus", "Cadet"];
+const ORDER = ["Alumnus", "Cadet"] as const;
 
 export default function Spotlight() {
   const { hash } = useLocation();
-  // Shared links: /#spotlight scrolls here; /#cadet-of-the-month also opens that tab and holds it.
-  const linked = TABS.find((key) => `#${SPOTLIGHTS[key].slug}` === hash);
-  const [tab, setTab] = useState<Tab>(linked ?? "Cadet");
-  const [paused, setPaused] = useState(!!linked);
-  const [seenHash, setSeenHash] = useState(hash);
-  if (hash !== seenHash) {
-    setSeenHash(hash);
-    if (linked) {
-      setTab(linked);
-      setPaused(true);
-    }
-  }
-  const person = SPOTLIGHTS[tab];
   const sectionRef = useRef<HTMLElement>(null);
+  // Shared links: /#spotlight scrolls to the section; /#alumnus-of-the-month or
+  // /#cadet-of-the-month scrolls to that honoree's card and highlights it.
+  const linkedSlug = ORDER.map((key) => SPOTLIGHTS[key].slug).find((slug) => `#${slug}` === hash);
 
   useEffect(() => {
-    if (hash === "#spotlight" || linked) {
+    if (linkedSlug) {
+      document.getElementById(linkedSlug)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (hash === "#spotlight") {
       sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }, [hash, linked]);
-
-  // Switch between the alumnus and cadet every 2 seconds; clicking a tab restarts the timer.
-  useEffect(() => {
-    if (paused) return;
-    const timer = setTimeout(() => {
-      setTab((current) => (current === "Alumnus" ? "Cadet" : "Alumnus"));
-    }, ROTATE_MS);
-    return () => clearTimeout(timer);
-  }, [tab, paused]);
+  }, [hash, linkedSlug]);
 
   return (
-    <section className={styles.section} id="spotlight" ref={sectionRef}>
+    <section className={styles.section} id="spotlight" ref={sectionRef} aria-labelledby="spotlight-heading">
       <div className={styles.container}>
-        <div className={styles.header}>
-          <div>
-            <div className={styles.eyebrow}>
-              <Sparkles size={18} />
-              Spotlight
-            </div>
-            <h2 className={styles.heading}>Recognizing Our Own</h2>
+        <header className={styles.header}>
+          <div className={styles.eyebrow}>
+            <Sparkles size={16} aria-hidden="true" />
+            Spotlight
           </div>
+          <h2 id="spotlight-heading" className={styles.heading}>Recognizing Our Own</h2>
+          <p className={styles.intro}>
+            Each month we celebrate one alumnus and one cadet whose work and character reflect the best of NMU.
+          </p>
+        </header>
 
-          <div className={styles.tabs} role="tablist">
-            {TABS.map((key) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={tab === key}
-                className={`${styles.tab} ${
-                  tab === key ? styles.tabActive : ""
-                }`}
-                onClick={() => setTab(key)}
-              >
-                {key} of the Month
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div
-          className={styles.card}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-        >
-          {person.comingSoon ? (
-            <>
-              <div className={`${styles.imgWrap} ${styles.blank}`} aria-hidden="true">
-                <UserRound size={96} strokeWidth={1.25} />
-                <span className={styles.badge}>
-                  {person.type} of the Month · Coming soon
-                </span>
-              </div>
-
-              <div className={styles.body}>
-                <h3 className={styles.name}>Coming soon</h3>
-                <p className={styles.role}>{person.type} of the Month</p>
-                <p className={styles.achievement}>
-                  Our next {person.type} of the Month will be announced soon. Check back to meet them.
-                </p>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className={styles.imgWrap}>
-                {person.photo ? (
-                  <img src={person.photo} alt={person.photoAlt || person.name || ""} className={styles.img} />
-                ) : (
-                  <span className={styles.blank} aria-hidden="true"><UserRound size={96} strokeWidth={1.25} /></span>
-                )}
-                <span className={styles.badge}>
-                  {person.type} of the Month · {person.month}
-                </span>
-              </div>
-
-              <div className={styles.body}>
-                {person.name && <h3 className={styles.name}>{person.name}</h3>}
-                {person.role && <p className={styles.role}>{person.role}</p>}
-                {person.discipline && <p className={styles.discipline}>{person.discipline}</p>}
-
-                {person.achievement && <p className={styles.achievement}>{person.achievement}</p>}
-
-                {person.quote && (
-                  <div className={styles.quoteWrap}>
-                    <Quote className={styles.quoteIcon} size={22} />
-                    <p className={styles.quote}>{person.quote}</p>
-                  </div>
-                )}
-
-                <div className={styles.actions}>
-                  <Link to={`/spotlight/${person.slug}`} className={styles.readMore}>
-                    Read more<span className={styles.srOnly}> about {person.name || `the ${person.type} of the Month`}</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                  <button type="button" className={styles.share} onClick={() => void shareSpotlight(person)}>
-                    <Share2 size={16} aria-hidden="true" /> Share
-                  </button>
-                </div>
-              </div>
-            </>
-          )}
+        <div className={styles.grid}>
+          {ORDER.map((key) => (
+            <SpotlightCard key={key} person={SPOTLIGHTS[key]} highlighted={SPOTLIGHTS[key].slug === linkedSlug} />
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function SpotlightCard({ person, highlighted }: { person: SpotlightPerson; highlighted: boolean }) {
+  const label = `${person.type} of the Month`;
+
+  return (
+    <article id={person.slug} className={`${styles.card} ${highlighted ? styles.highlighted : ""}`}>
+      <div className={styles.media}>
+        {!person.comingSoon && person.photo ? (
+          <img src={person.photo} alt={person.photoAlt || person.name || label} className={styles.img} loading="lazy" />
+        ) : (
+          <span className={styles.blank} aria-hidden="true">
+            <UserRound size={72} strokeWidth={1.25} />
+          </span>
+        )}
+      </div>
+
+      <div className={styles.body}>
+        <p className={styles.label}>
+          <Award size={14} aria-hidden="true" />
+          {label}
+          <span className={styles.month}>{person.comingSoon ? "Coming soon" : person.month}</span>
+        </p>
+
+        {person.comingSoon ? (
+          <>
+            <h3 className={styles.name}>To be announced</h3>
+            <p className={styles.summary}>
+              Our next {label} will be announced soon. Check back to meet them.
+            </p>
+          </>
+        ) : (
+          <>
+            {person.name && <h3 className={styles.name}>{person.name}</h3>}
+            {person.role && <p className={styles.role}>{person.role}</p>}
+            {person.discipline && <p className={styles.discipline}>{person.discipline}</p>}
+
+            {person.quote ? (
+              <blockquote className={styles.quote}>
+                <Quote size={18} className={styles.quoteIcon} aria-hidden="true" />
+                <p>{person.quote}</p>
+              </blockquote>
+            ) : (
+              person.achievement && <p className={styles.summary}>{person.achievement}</p>
+            )}
+
+            <div className={styles.actions}>
+              <Link to={`/spotlight/${person.slug}`} className={styles.readMore}>
+                Read story<span className={styles.srOnly}> of {person.name || `the ${label}`}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                className={styles.share}
+                onClick={() => void shareSpotlight(person)}
+                aria-label={`Share ${person.name || `the ${label}`}`}
+              >
+                <Share2 size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </article>
   );
 }
