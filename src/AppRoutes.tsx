@@ -22,6 +22,7 @@ import VerifyEmail from "./pages/register/VerifyEmail";
 import ResetPassword from "./pages/reset-password/ResetPassword";
 import Profile from "./pages/profile/Profile";
 import Mentorship from "./pages/mentorship/Mentorship";
+import Volunteer from "./pages/volunteer/Volunteer";
 import Directory from "./pages/directory/Directory";
 import Jobs from "./pages/jobs/Jobs";
 import BusinessDirectory from "./pages/business-directory/BusinessDirectory";
@@ -68,6 +69,7 @@ const AppRoutes = () => {
           }
         />
         <Route path="/mentorship" element={<Mentorship />} />
+        <Route path="/volunteer" element={<Volunteer />} />
         <Route path="/directory" element={<Directory />} />
         <Route path="/jobs" element={<Jobs />} />
         <Route path="/leaderships" element={<Leadership />} />

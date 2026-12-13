@@ -127,9 +127,11 @@ interface RequestOptions {
   auth?: boolean;
   /** Send and accept cookies. Only login, logout and change-password need this (refresh is handled above). */
   withCredentials?: boolean;
+  /** Raise for large uploads (default 30 seconds). */
+  timeoutMs?: number;
 }
 
-async function send(path: string, { method = "GET", body, query, auth = true, withCredentials = false }: RequestOptions): Promise<Response> {
+async function send(path: string, { method = "GET", body, query, auth = true, withCredentials = false, timeoutMs = 30000 }: RequestOptions): Promise<Response> {
   const params = new URLSearchParams();
   Object.entries(query ?? {}).forEach(([key, value]) => {
     if (value !== undefined && value !== "") params.set(key, String(value));
@@ -149,7 +151,7 @@ async function send(path: string, { method = "GET", body, query, auth = true, wi
       credentials: withCredentials ? "include" : "same-origin",
       headers,
       body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     throw new ApiError(NETWORK_ERROR, 0);

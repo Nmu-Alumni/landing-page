@@ -68,6 +68,7 @@ export const publicPages = [
   page("/news", "Alumni News & Blog", "Read Nigeria Maritime University alumni news, announcements, community stories, and perspectives on maritime affairs."),
   page("/gallery", "Campus & Alumni Photo Gallery", "Explore photographs of campus life, cadet activities, and events at Nigeria Maritime University."),
   page("/mentorship", "Alumni Mentorship", "Explore the NMU alumni mentorship programme and find graduates who share experience and guidance with the maritime community."),
+  page("/volunteer", "Volunteer With Us", "Give back to Nigeria Maritime University. Apply to volunteer with an NMU Alumni Association department and support programmes for students and graduates."),
   page("/directory", "Alumni Directory", "Browse the Nigeria Maritime University alumni directory by name, discipline, role, or location."),
   page("/jobs", "Alumni Job Board", "Browse jobs and internships shared on the Nigeria Maritime University alumni job board."),
   page("/business-directory", "Alumni Business Directory", "Browse businesses and services in the Nigeria Maritime University alumni community."),

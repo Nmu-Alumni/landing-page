@@ -85,6 +85,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/volunteer" className={styles.link}>
+                  Volunteer With Us
+                </Link>
+              </li>
+              <li>
                 <Link to="#" className={styles.link}>
                   Chapter Branches
                 </Link>

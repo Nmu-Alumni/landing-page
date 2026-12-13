@@ -14,6 +14,7 @@
       { name: "News & Blog", path: "/news" },
       { name: "Gallery", path: "/gallery" },
       { name: "Alumni Directory", path: "/directory" },
+      { name: "Volunteer", path: "/volunteer" },
     ],
   },
   {
