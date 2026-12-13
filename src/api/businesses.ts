@@ -256,8 +256,6 @@ export function requestFieldErrors(error: unknown): Record<string, string> {
 
 /* ---------- Image upload (members) ---------- */
 
-// TO CONFIRM with the backend: field name, response shape and limits of POST /api/uploads/image.
-export const UPLOAD_FIELD = "image";
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
@@ -269,23 +267,16 @@ export function imageFileProblem(file: File): string | null {
   return null;
 }
 
-/** Uploads one image (login required) and returns its hosted URL. */
-export async function uploadImage(file: File): Promise<string> {
-  const form = new FormData();
-  form.append(UPLOAD_FIELD, file);
-  const { data } = await apiRequest<unknown>("/uploads/image", {
+/**
+ * Uploads one image (login required) and returns its hosted URL. `dataUrl` is a
+ * base64 image from imageForUpload; the API takes JSON, not multipart.
+ */
+export async function uploadImage(dataUrl: string): Promise<string> {
+  const { data } = await apiRequest<{ url?: unknown } | undefined>("/uploads/image", {
     method: "POST",
-    body: form,
+    body: { data: dataUrl, folder: "businesses" },
   });
-  const record =
-    data && typeof data === "object" ? (data as Record<string, unknown>) : {};
-  const url =
-    typeof data === "string"
-      ? data
-      : (record.url ??
-        record.secureUrl ??
-        record.secure_url ??
-        record.imageUrl);
+  const url = data?.url;
   if (typeof url !== "string" || !/^https?:\/\//i.test(url)) {
     throw new ApiError(
       "The image uploaded but no link came back. Please try again.",
