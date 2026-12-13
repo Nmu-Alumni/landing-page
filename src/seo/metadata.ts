@@ -90,6 +90,8 @@ export const privatePages = {
   "/register": "Register",
   "/login": "Log In",
   "/verify-email": "Verify Email",
+  "/forgot-password": "Forgot Password",
+  "/reset-password": "Reset Password",
   "/pending-approval": "Pending Approval",
   "/profile": "My Profile",
   "/events/my-events": "My Events",

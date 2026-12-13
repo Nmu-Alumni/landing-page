@@ -27,6 +27,7 @@ import { toast } from "../../components/toast/toast";
 import type { PublicProfile } from "../../types";
 import DemoMembership from "./DemoMembership";
 import MentorshipRequests from "./MentorshipRequests";
+import ChangePassword from "./ChangePassword";
 import BusinessRequests from "./BusinessRequests";
 
 // Limits enforced by PATCH /api/users/me/mentor.
@@ -435,6 +436,8 @@ const Profile = () => {
                 </form>
               )}
             </section>
+
+            {!isDemo && <ChangePassword />}
 
             <BusinessRequests userId={user.id} isDemo={isDemo} />
 

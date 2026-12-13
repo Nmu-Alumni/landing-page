@@ -67,6 +67,24 @@ export const registerAccount = (payload: RegistrationPayload) => postAuth("regis
 export const verifyEmail = (payload: { email: string; otp: string }) => postAuth("verify-email", payload);
 export const resendOtp = (payload: { email: string }) => postAuth("resend-otp", payload);
 
+/** Same answer whether or not the account exists. */
+export const requestPasswordReset = (payload: { email: string }) => postAuth<unknown>("forgot-password", payload);
+export const resetPassword = (payload: { email: string; otp: string; newPassword: string }) =>
+  postAuth<unknown>("reset-password", payload);
+
+/**
+ * Changes the signed-in user's password. The server ends every existing session
+ * and starts a new one, so this stores the new token and accepts the new cookie.
+ */
+export async function changePassword(payload: { currentPassword: string; newPassword: string }): Promise<void> {
+  const { data } = await apiRequest<{ accessToken?: unknown } | undefined>("/profile/me/password", {
+    method: "PATCH",
+    body: payload,
+    withCredentials: true,
+  });
+  if (typeof data?.accessToken === "string" && data.accessToken) setAccessToken(data.accessToken);
+}
+
 /**
  * Logs in, keeps the access token in memory and returns the account. Sent with
  * credentials so the browser stores the HttpOnly refresh cookie.

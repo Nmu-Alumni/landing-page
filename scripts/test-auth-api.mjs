@@ -7,7 +7,7 @@ import { loadTsModule } from "./load-ts-module.mjs";
 
 globalThis.window ??= new EventTarget();
 const API = "http://localhost:5000/api";
-const { registerAccount, verifyEmail, resendOtp, loginAccount, getCurrentUser, logoutAccount, restoreSession, AuthApiError } = await import(await loadTsModule("src/api/auth.ts"));
+const { registerAccount, verifyEmail, resendOtp, loginAccount, requestPasswordReset, resetPassword, changePassword, getCurrentUser, logoutAccount, restoreSession, AuthApiError } = await import(await loadTsModule("src/api/auth.ts"));
 const { hasAccessToken } = await import(await loadTsModule("src/api/client.ts"));
 
 const originalFetch = globalThis.fetch;
@@ -90,6 +90,38 @@ try {
   mockFetch(() => json({ success: false, message: "Your account is awaiting admin approval" }, 403));
   await assert.rejects(loginAccount({ email: payload.email, password: payload.password }), /awaiting admin approval/);
 
+  // ---- Forgotten password: public calls, no token, no refresh ----
+  calls = mockFetch(() => json({ success: true, message: "If an account exists", data: { sent: true } }));
+  assert.equal((await requestPasswordReset({ email: payload.email })).message, "If an account exists");
+  assert.equal(calls[0].url, `${API}/auth/forgot-password`);
+  assert.equal(calls[0].options.headers.Authorization, undefined);
+  assert.deepEqual(JSON.parse(calls[0].options.body), { email: payload.email });
+  const resetBody = { email: payload.email, otp: "123456", newPassword: "New-pass-123" };
+  calls = mockFetch(() => json({ success: true, message: "Password updated", data: { reset: true } }));
+  await resetPassword(resetBody);
+  assert.equal(calls[0].url, `${API}/auth/reset-password`);
+  assert.deepEqual(JSON.parse(calls[0].options.body), resetBody);
+  calls = mockFetch(() => json({ success: false, message: "That code is incorrect or has expired." }, 400));
+  await assert.rejects(resetPassword(resetBody), /incorrect or has expired/);
+  assert.equal(calls.length, 1);
+
+  // ---- Change password: Bearer + cookies, and the replacement token is used next ----
+  mockFetch(() => json(loginBody("jwt-old")));
+  await loginAccount({ email: payload.email, password: payload.password });
+  mockFetch(() => json({ success: false, message: "Current password is incorrect" }, 400));
+  await assert.rejects(changePassword({ currentPassword: "wrong", newPassword: "New-pass-123" }), /Current password is incorrect/);
+  calls = mockFetch(
+    () => json({ success: true, message: "Password changed", data: { changed: true, accessToken: "jwt-new", expiresIn: 900 } }),
+    () => json({ success: true, data: account }),
+  );
+  await changePassword({ currentPassword: "old", newPassword: "New-pass-123" });
+  await getCurrentUser();
+  assert.equal(calls[0].url, `${API}/profile/me/password`);
+  assert.equal(calls[0].options.method, "PATCH");
+  assert.equal(calls[0].options.credentials, "include", "must accept the new refresh cookie");
+  assert.equal(calls[0].options.headers.Authorization, "Bearer jwt-old");
+  assert.equal(calls[1].options.headers.Authorization, "Bearer jwt-new");
+
   // ---- Logout: cookie credentials, token cleared ----
   mockFetch(() => json(loginBody("jwt-before-logout")));
   await loginAccount({ email: payload.email, password: payload.password });
@@ -138,7 +170,7 @@ try {
     assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|console\.(log|info|debug)/, `${file} must not persist or log tokens`);
   }
 
-  console.log("Auth API checks passed (mocked): registration, login token extraction, Bearer header, wrong-password no-refresh, logout, session restoration, and no token persistence.");
+  console.log("Auth API checks passed (mocked): registration, login token extraction, Bearer header, wrong-password no-refresh, password reset and change, logout, session restoration, and no token persistence.");
 } finally {
   globalThis.fetch = originalFetch;
 }
