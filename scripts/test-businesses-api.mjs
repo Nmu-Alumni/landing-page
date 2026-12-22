@@ -103,27 +103,25 @@ try {
   assert.equal(calls[0].url.href, `${API}/business-requests/mine`);
   assert.equal(bearer(calls[0]), "Bearer jwt-1");
 
-  // ---- Image upload: multipart with the file in UPLOAD_FIELD, URL read from data ----
+  // ---- Image upload: base64 JSON, as the backend's uploadImageSchema requires ----
   const file = new File([new Uint8Array([1, 2, 3])], "logo.png", { type: "image/png" });
+  const image = "data:image/png;base64,AQID";
   calls = mockFetch(ok({ url: "https://res.cloudinary.com/demo/logo.png" }, 201));
-  assert.equal(await b.uploadImage(file), "https://res.cloudinary.com/demo/logo.png");
+  assert.equal(await b.uploadImage(image), "https://res.cloudinary.com/demo/logo.png");
   assert.equal(calls[0].url.href, `${API}/uploads/image`);
   assert.equal(calls[0].options.method, "POST");
   assert.equal(bearer(calls[0]), "Bearer jwt-1");
-  assert.ok(calls[0].options.body instanceof FormData, "sent as multipart");
-  assert.equal(calls[0].options.headers["Content-Type"], undefined, "browser sets the multipart boundary");
-  assert.equal(calls[0].options.body.get(b.UPLOAD_FIELD).name, "logo.png");
-  mockFetch(ok({ secure_url: "https://res.cloudinary.com/demo/cover.jpg" }));
-  assert.equal(await b.uploadImage(file), "https://res.cloudinary.com/demo/cover.jpg");
+  assert.equal(calls[0].options.headers["Content-Type"], "application/json");
+  assert.deepEqual(JSON.parse(calls[0].options.body), { data: image, folder: "businesses" });
   mockFetch(ok({}));
-  await assert.rejects(b.uploadImage(file), /no link came back/);
+  await assert.rejects(b.uploadImage(image), /no link came back/);
 
   // Client-side checks before uploading.
   assert.equal(b.imageFileProblem(file), null);
   assert.match(b.imageFileProblem(new File(["x"], "a.gif", { type: "image/gif" })), /JPG, PNG or WebP/);
   assert.match(b.imageFileProblem(new File([new Uint8Array(b.MAX_IMAGE_BYTES + 1)], "big.jpg", { type: "image/jpeg" })), /5 MB/);
 
-  console.log("Business API checks passed (mocked): public listings, filters, detail 404, categories, display helpers, requests, 429 message, field errors, my requests, multipart image upload and file checks.");
+  console.log("Business API checks passed (mocked): public listings, filters, detail 404, categories, display helpers, requests, 429 message, field errors, my requests, image upload and file checks.");
 } finally {
   globalThis.fetch = originalFetch;
   setAccessToken(null);

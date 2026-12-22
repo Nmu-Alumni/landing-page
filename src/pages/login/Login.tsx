@@ -94,8 +94,8 @@ const Login = () => {
                   {showPassword ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}
                 </button>
               </div>
+              <Link to="/forgot-password" state={{ email: email.trim() }} className={styles.forgotLink}>Forgot password?</Link>
             </div>
-
 
             <button type="submit" className={styles.submitBtn} disabled={loginMutation.isPending}>
               <LogIn size={19} strokeWidth={2.25} aria-hidden="true" /> {loginMutation.isPending ? <Loader inline label="Logging in…" /> : "Log In"}

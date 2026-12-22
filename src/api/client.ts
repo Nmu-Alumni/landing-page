@@ -4,8 +4,8 @@
 // - Login and refresh return a short-lived JWT in `data.accessToken`. It is kept
 //   only in this module's memory (never in Web Storage, IndexedDB or URLs) and sent
 //   as `Authorization: Bearer <token>` on authenticated requests to this API.
-// - The refresh token lives in an HttpOnly cookie, so only login, refresh and
-//   logout send credentials. Refresh tokens are single-use (rotated on each
+// - The refresh token lives in an HttpOnly cookie, so only login, refresh,
+//   logout and change-password send credentials. Refresh tokens are single-use (rotated on each
 //   refresh), so refreshes are serialised: one shared promise per tab, and a
 //   Web Lock across tabs where the browser supports it.
 // - A 401 triggers one refresh and one retry. If that fails, the token is cleared
@@ -125,11 +125,13 @@ interface RequestOptions {
    * password never triggers a refresh.
    */
   auth?: boolean;
-  /** Send cookies. Only login and logout need this (refresh is handled above). */
+  /** Send and accept cookies. Only login, logout and change-password need this (refresh is handled above). */
   withCredentials?: boolean;
+  /** Raise for large uploads (default 30 seconds). */
+  timeoutMs?: number;
 }
 
-async function send(path: string, { method = "GET", body, query, auth = true, withCredentials = false }: RequestOptions): Promise<Response> {
+async function send(path: string, { method = "GET", body, query, auth = true, withCredentials = false, timeoutMs = 30000 }: RequestOptions): Promise<Response> {
   const params = new URLSearchParams();
   Object.entries(query ?? {}).forEach(([key, value]) => {
     if (value !== undefined && value !== "") params.set(key, String(value));
@@ -149,7 +151,7 @@ async function send(path: string, { method = "GET", body, query, auth = true, wi
       credentials: withCredentials ? "include" : "same-origin",
       headers,
       body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     throw new ApiError(NETWORK_ERROR, 0);

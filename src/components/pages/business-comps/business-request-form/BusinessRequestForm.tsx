@@ -17,6 +17,7 @@ import {
   type BusinessRequestDetails,
   type BusinessRequestType,
 } from "../../../../api/businesses";
+import { imageForUpload } from "../../../../utils/resizeImage";
 import styles from "./BusinessRequestForm.module.css";
 
 export type RequestFormMode =
@@ -308,7 +309,7 @@ function ImageUpload({ label, error, onChange, onUploading }: ImageUploadProps) 
     onChange(undefined);
     onUploading(true);
     try {
-      const url = await uploadImage(file);
+      const url = await uploadImage(await imageForUpload(file));
       if (current !== attempt.current) return;
       onChange(url);
       setStatus("done");
