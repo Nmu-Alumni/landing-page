@@ -8,7 +8,7 @@ import VolunteerForm from "./VolunteerForm";
 import { useAuth } from "../../context/auth/useAuth";
 import { retryUnlessClientError } from "../../api/mentorship";
 import { getMyVolunteerApplication, volunteerKeys, type VolunteerApplication, type VolunteerStatus } from "../../api/volunteer";
-import { VOLUNTEER_DEPARTMENTS } from "../../constants/volunteer";
+import { committeeLabel, VOLUNTEER_COMMITTEES } from "../../constants/volunteer";
 
 const STATUS: Record<VolunteerStatus, { label: string; text: string }> = {
   pending: { label: "Received", text: "We have your application. Our team will review it. Check this page for updates." },
@@ -16,8 +16,6 @@ const STATUS: Record<VolunteerStatus, { label: string; text: string }> = {
   accepted: { label: "Accepted", text: "Your application has been accepted. Welcome to the team, and thank you for giving back." },
   declined: { label: "Not accepted", text: "We were unable to accept this application. You are welcome to apply again." },
 };
-
-const departmentLabel = (value: string) => VOLUNTEER_DEPARTMENTS.find((d) => d.value === value)?.label ?? value;
 
 export default function Volunteer() {
   return (
@@ -31,22 +29,24 @@ export default function Volunteer() {
           </p>
           <div className={layout.heroActions}>
             <a href="#apply">Apply to volunteer</a>
-            <a href="#departments">See the departments</a>
+            <a href="#committees">See the committees</a>
           </div>
         </div>
       </section>
 
-      <section id="departments" aria-labelledby="departments-title" className={styles.anchor}>
+      <section id="committees" aria-labelledby="committees-title" className={styles.anchor}>
         <div className={layout.sectionIntro}>
-          <h2 id="departments-title">Where you can help</h2>
-          <p>You will choose a first and a second choice from these six departments.</p>
+          <h2 id="committees-title">Where you can help</h2>
+          <p>
+            Pick a first and a second choice when you apply. Set Coordinators are not on this list because each set
+            chooses its own.
+          </p>
         </div>
-        <ul className={`${layout.listingContainer} ${styles.departments}`}>
-          {VOLUNTEER_DEPARTMENTS.map((department) => (
-            <li key={department.value} className={`${layout.listingCard} ${styles.department}`}>
-              <h3>{department.label}</h3>
-              <p>{department.description}</p>
-              <p className={styles.examples}>{department.examples}</p>
+        <ul className={`${layout.listingContainer} ${styles.committees}`}>
+          {VOLUNTEER_COMMITTEES.map((committee) => (
+            <li key={committee.value} className={`${layout.listingCard} ${styles.committee}`}>
+              <h3>{committee.label}</h3>
+              <p>{committee.description}</p>
             </li>
           ))}
         </ul>
@@ -151,10 +151,12 @@ function ApplicationStatus({ application, onReapply }: { application: VolunteerA
       <p>{status.text}</p>
       <dl className={styles.summary}>
         <div><dt>Submitted</dt><dd>{submitted}</dd></div>
-        <div><dt>First choice</dt><dd>{departmentLabel(application.firstChoice)}</dd></div>
-        <div><dt>Second choice</dt><dd>{departmentLabel(application.secondChoice)}</dd></div>
+        {application.assignedTo && <div><dt>Your committee</dt><dd>{committeeLabel(application.assignedTo)}</dd></div>}
+        <div><dt>Graduating set</dt><dd>{application.graduationYear}</dd></div>
+        <div><dt>First choice</dt><dd>{committeeLabel(application.firstChoice)}</dd></div>
+        <div><dt>Second choice</dt><dd>{committeeLabel(application.secondChoice)}</dd></div>
+        {application.stateChapter && <div><dt>State to lead</dt><dd>{application.stateChapter}</dd></div>}
         <div><dt>Certificate</dt><dd>{application.certificate.name}</dd></div>
-        <div><dt>Motivation letter</dt><dd>{application.motivationLetter.name}</dd></div>
       </dl>
       {application.status === "declined" && (
         <div className={styles.actions}>

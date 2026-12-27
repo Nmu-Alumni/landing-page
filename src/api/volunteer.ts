@@ -1,7 +1,6 @@
 import { ApiError, apiRequest } from "./client";
 
 export type VolunteerStatus = "pending" | "under_review" | "accepted" | "declined";
-export type VolunteerDocument = "certificate" | "motivationLetter";
 
 /** The caller's own application. The server never includes the admins' private note. */
 export interface VolunteerApplication {
@@ -10,8 +9,12 @@ export interface VolunteerApplication {
   fullName: string;
   firstChoice: string;
   secondChoice: string;
+  graduationYear: number;
+  /** The state they want to lead, if they chose State Chapters. */
+  stateChapter?: string | null;
+  /** The committee an accepted applicant was placed in. */
+  assignedTo?: string | null;
   certificate: { name: string };
-  motivationLetter: { name: string };
   createdAt: string;
 }
 
@@ -25,7 +28,10 @@ export interface VolunteerAnswers {
   graduationYear: string;
   firstChoice: string;
   secondChoice: string;
+  /** Empty unless one of the choices is State Chapters. */
+  stateChapter: string;
   skills: string;
+  motivation: string;
 }
 
 export const volunteerKeys = {
@@ -33,20 +39,19 @@ export const volunteerKeys = {
 };
 
 export const MAX_SKILLS = 3000;
-const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
+export const MAX_MOTIVATION = 4000;
+const MAX_CERTIFICATE_BYTES = 10 * 1024 * 1024;
+export const CERTIFICATE_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png"];
 
-export const DOCUMENT_TYPES: Record<VolunteerDocument, { extensions: string[]; label: string }> = {
-  certificate: { extensions: [".pdf", ".jpg", ".jpeg", ".png"], label: "PDF, JPG or PNG" },
-  motivationLetter: { extensions: [".pdf", ".docx"], label: "PDF or Word (.docx)" },
-};
+export const wantsStateChapter = (answers: Pick<VolunteerAnswers, "firstChoice" | "secondChoice">) =>
+  answers.firstChoice === "state_chapters" || answers.secondChoice === "state_chapters";
 
 /** Why a chosen file can't be used, or null. The server checks the contents again. */
-export function documentProblem(kind: VolunteerDocument, file: { name: string; size: number }): string | null {
-  const { extensions, label } = DOCUMENT_TYPES[kind];
+export function certificateProblem(file: { name: string; size: number }): string | null {
   const name = file.name.toLowerCase();
-  if (!extensions.some((extension) => name.endsWith(extension))) return `Choose a ${label} file.`;
+  if (!CERTIFICATE_EXTENSIONS.some((extension) => name.endsWith(extension))) return "Choose a PDF, JPG or PNG file.";
   if (file.size === 0) return "This file is empty. Choose another file.";
-  if (file.size > MAX_DOCUMENT_BYTES) return "This file is larger than 10 MB. Choose a smaller file.";
+  if (file.size > MAX_CERTIFICATE_BYTES) return "This file is larger than 10 MB. Choose a smaller file.";
   return null;
 }
 
@@ -54,13 +59,13 @@ export function documentProblem(kind: VolunteerDocument, file: { name: string; s
 export const getMyVolunteerApplication = () =>
   apiRequest<VolunteerApplication | null>("/volunteer/applications/mine").then(({ data }) => data);
 
-export function submitVolunteerApplication(answers: VolunteerAnswers, files: Record<VolunteerDocument, File>) {
+export function submitVolunteerApplication(answers: VolunteerAnswers, certificate: File) {
   const form = new FormData();
-  Object.entries(answers).forEach(([key, value]) => form.append(key, value.trim()));
+  const sent = { ...answers, stateChapter: wantsStateChapter(answers) ? answers.stateChapter : "" };
+  Object.entries(sent).forEach(([key, value]) => form.append(key, value.trim()));
   form.append("confirmation", "true");
-  form.append("certificate", files.certificate);
-  form.append("motivationLetter", files.motivationLetter);
-  // Two files of up to 10 MB can take minutes on a slow mobile connection.
+  form.append("certificate", certificate);
+  // A file of up to 10 MB can take minutes on a slow mobile connection.
   return apiRequest<VolunteerApplication>("/volunteer/applications", { method: "POST", body: form, timeoutMs: 5 * 60_000 })
     .then(({ data }) => data);
 }

@@ -6,17 +6,18 @@ import Loader from "../../components/ui/loader/Loader";
 import { toast } from "../../components/toast/toast";
 import { ApiError } from "../../api/client";
 import {
-  DOCUMENT_TYPES,
-  documentProblem,
+  CERTIFICATE_EXTENSIONS,
+  certificateProblem,
+  MAX_MOTIVATION,
   MAX_SKILLS,
   submitVolunteerApplication,
   volunteerFieldErrors,
+  wantsStateChapter,
   type VolunteerAnswers,
   type VolunteerApplication,
-  type VolunteerDocument,
 } from "../../api/volunteer";
 import { DISCIPLINE_GROUPS, GRADUATION_YEARS } from "../../constants/Disciplines";
-import { RESIDENCE_STATES, VOLUNTEER_DEPARTMENTS } from "../../constants/volunteer";
+import { CHAPTER_STATES, RESIDENCE_STATES, VOLUNTEER_COMMITTEES } from "../../constants/volunteer";
 import type { PublicProfile } from "../../types";
 
 interface Props {
@@ -26,7 +27,7 @@ interface Props {
   onRecheck: () => Promise<void>;
 }
 
-type Field = keyof VolunteerAnswers | VolunteerDocument | "confirmation";
+type Field = keyof VolunteerAnswers | "certificate" | "confirmation";
 
 const OTHER_DEGREE = "other";
 /** Years to choose from, including an earlier one already on the member's profile. */
@@ -37,7 +38,7 @@ const yearsFor = (user: PublicProfile) =>
 const STEPS: { title: string; fields: Field[] }[] = [
   { title: "Personal details", fields: ["fullName", "phone", "state"] },
   { title: "Academic information", fields: ["degree", "faculty", "department", "graduationYear", "certificate"] },
-  { title: "Volunteer preference", fields: ["firstChoice", "secondChoice", "skills", "motivationLetter", "confirmation"] },
+  { title: "Volunteer preference", fields: ["firstChoice", "secondChoice", "stateChapter", "skills", "motivation", "confirmation"] },
 ];
 
 /** "B.Sc. Nautical Science" → faculty and department, or null for a degree not on the list. */
@@ -55,7 +56,9 @@ function initialAnswers(user: PublicProfile): VolunteerAnswers {
     graduationYear: yearsFor(user).includes(user.graduationYear) ? user.graduationYear : "",
     firstChoice: "",
     secondChoice: "",
+    stateChapter: "",
     skills: "",
+    motivation: "",
   };
 }
 
@@ -66,12 +69,13 @@ const REQUIRED: Record<Field, string> = {
   degree: "Enter the degree you were awarded.",
   faculty: "Enter your faculty.",
   department: "Enter your department.",
-  graduationYear: "Choose your year of graduation.",
+  graduationYear: "Choose the set you graduated with.",
   certificate: "Upload your statement of result or certificate.",
-  firstChoice: "Choose a department.",
-  secondChoice: "Choose a department.",
+  firstChoice: "Choose a committee.",
+  secondChoice: "Choose a committee.",
+  stateChapter: "Choose the state you want to lead.",
   skills: "Tell us about your skills and experience.",
-  motivationLetter: "Upload your motivation letter.",
+  motivation: "Write your motivation letter.",
   confirmation: "Please confirm that your information is accurate.",
 };
 
@@ -80,7 +84,7 @@ export default function VolunteerForm({ user, onSubmitted, onRecheck }: Props) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(() => initialAnswers(user));
   const [otherDegree, setOtherDegree] = useState(false);
-  const [files, setFiles] = useState<Partial<Record<VolunteerDocument, File>>>({});
+  const [certificate, setCertificate] = useState<File>();
   const [confirmed, setConfirmed] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
   const [rejections, setRejections] = useState(0);
@@ -88,7 +92,7 @@ export default function VolunteerForm({ user, onSubmitted, onRecheck }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const submit = useMutation({
-    mutationFn: (documents: Record<VolunteerDocument, File>) => submitVolunteerApplication(answers, documents),
+    mutationFn: (file: File) => submitVolunteerApplication(answers, file),
     retry: false,
   });
 
@@ -101,7 +105,8 @@ export default function VolunteerForm({ user, onSubmitted, onRecheck }: Props) {
 
   const problemWith = (field: Field): string | null => {
     if (field === "confirmation") return confirmed ? null : REQUIRED[field];
-    if (field === "certificate" || field === "motivationLetter") return files[field] ? null : REQUIRED[field];
+    if (field === "certificate") return certificate ? null : REQUIRED[field];
+    if (field === "stateChapter" && !wantsStateChapter(answers)) return null;
     const value = answers[field].trim();
     if (!value) return REQUIRED[field];
     if (field === "fullName" && !/\S\s+\S/.test(value)) return "Enter your first and last name.";
@@ -150,10 +155,9 @@ export default function VolunteerForm({ user, onSubmitted, onRecheck }: Props) {
       goTo(step + 1);
       return;
     }
-    const { certificate, motivationLetter } = files;
-    if (!certificate || !motivationLetter) return;
+    if (!certificate) return;
     setFormError("");
-    submit.mutate({ certificate, motivationLetter }, {
+    submit.mutate(certificate, {
       onSuccess: (application) => {
         toast.success("Application submitted. Thank you!");
         onSubmitted(application);
@@ -180,33 +184,17 @@ export default function VolunteerForm({ user, onSubmitted, onRecheck }: Props) {
   });
   const fieldProps = (field: Field) => ({ htmlFor: `${id}-${field}`, error: errors[field] });
 
-  const chooseFile = (kind: VolunteerDocument, file: File | undefined) => {
-    const problem = file ? documentProblem(kind, file) : null;
-    setFiles((current) => ({ ...current, [kind]: problem ? undefined : file }));
-    if (problem) setErrors((current) => ({ ...current, [kind]: problem }));
-    else clearErrors(kind);
+  const chooseCertificate = (file: File | undefined) => {
+    const problem = file ? certificateProblem(file) : null;
+    setCertificate(problem ? undefined : file);
+    if (problem) setErrors((current) => ({ ...current, certificate: problem }));
+    else clearErrors("certificate");
   };
-  const documentField = (kind: VolunteerDocument, label: string, hint: ReactNode) => (
-    <FormField label={label} hint={hint} {...fieldProps(kind)}>
-      {files[kind] ? (
-        <div className={styles.file}>
-          <FileText size={18} aria-hidden="true" />
-          <span>{files[kind].name}</span>
-          <button type="button" onClick={() => chooseFile(kind, undefined)} aria-label={`Remove ${files[kind].name}`}>
-            <Trash2 size={15} aria-hidden="true" /> Remove
-          </button>
-        </div>
-      ) : (
-        <input {...a11y(kind, true)} type="file" accept={DOCUMENT_TYPES[kind].extensions.join(",")}
-          onChange={(event) => chooseFile(kind, event.target.files?.[0])} />
-      )}
-    </FormField>
-  );
-  const departmentSelect = (field: "firstChoice" | "secondChoice", label: string, exclude: string) => (
+  const committeeSelect = (field: "firstChoice" | "secondChoice", label: string, exclude: string) => (
     <FormField label={label} {...fieldProps(field)}>
       <select {...a11y(field)} value={answers[field]} onChange={(event) => set({ [field]: event.target.value })}>
-        <option value="">Select a department</option>
-        {VOLUNTEER_DEPARTMENTS.filter((d) => d.value !== exclude).map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
+        <option value="">Select a committee</option>
+        {VOLUNTEER_COMMITTEES.filter((c) => c.value !== exclude).map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
       </select>
     </FormField>
   );
@@ -274,30 +262,52 @@ export default function VolunteerForm({ user, onSubmitted, onRecheck }: Props) {
                   value={answers.department} onChange={(e) => set({ department: e.target.value })} />
               </FormField>
             </div>
-            <FormField label="Year of graduation" {...fieldProps("graduationYear")}>
-              <select {...a11y("graduationYear")} value={answers.graduationYear} onChange={(e) => set({ graduationYear: e.target.value })}>
-                <option value="">Select a year</option>
+            <FormField label="Graduating set" {...fieldProps("graduationYear")}
+              hint="The year you graduated. We check it against your certificate and use it to include every set.">
+              <select {...a11y("graduationYear", true)} value={answers.graduationYear} onChange={(e) => set({ graduationYear: e.target.value })}>
+                <option value="">Select your set</option>
                 {yearsFor(user).map((year) => <option key={year}>{year}</option>)}
               </select>
             </FormField>
-            {documentField("certificate", "Statement of result or certificate",
-              <>Upload a clear copy. {DOCUMENT_TYPES.certificate.label}, up to 10 MB. Example file name: Result_JohnDoe</>)}
+            <FormField label="Statement of result or certificate" {...fieldProps("certificate")}
+              hint="Upload a clear copy. PDF, JPG or PNG, up to 10 MB. Example file name: Result_JohnDoe">
+              {certificate ? (
+                <div className={styles.file}>
+                  <FileText size={18} aria-hidden="true" />
+                  <span>{certificate.name}</span>
+                  <button type="button" onClick={() => chooseCertificate(undefined)} aria-label={`Remove ${certificate.name}`}>
+                    <Trash2 size={15} aria-hidden="true" /> Remove
+                  </button>
+                </div>
+              ) : (
+                <input {...a11y("certificate", true)} type="file" accept={CERTIFICATE_EXTENSIONS.join(",")}
+                  onChange={(event) => chooseCertificate(event.target.files?.[0])} />
+              )}
+            </FormField>
           </>
         )}
 
         {step === 2 && (
           <>
-            {departmentSelect("firstChoice", "First choice", answers.secondChoice)}
-            {departmentSelect("secondChoice", "Second choice", answers.firstChoice)}
+            {committeeSelect("firstChoice", "First choice", answers.secondChoice)}
+            {committeeSelect("secondChoice", "Second choice", answers.firstChoice)}
+            {wantsStateChapter(answers) && (
+              <FormField label="State you want to lead" hint="You chose State Chapters. This can be different from where you live." {...fieldProps("stateChapter")}>
+                <select {...a11y("stateChapter", true)} value={answers.stateChapter} onChange={(e) => set({ stateChapter: e.target.value })}>
+                  <option value="">Select a state</option>
+                  {CHAPTER_STATES.map((state) => <option key={state}>{state}</option>)}
+                </select>
+              </FormField>
+            )}
             <FormField label="Relevant skills and experience" {...fieldProps("skills")}
               hint="Briefly describe what you can bring. For example: “I have 3 years of experience in event management.”">
               <textarea {...a11y("skills", true)} rows={5} maxLength={MAX_SKILLS} value={answers.skills} onChange={(e) => set({ skills: e.target.value })} />
             </FormField>
-            {documentField("motivationLetter", "Motivation letter",
-              <>
-                One page: why do you want to volunteer for the NMU Alumni Association, and what unique value, ideas or
-                contributions will you bring? {DOCUMENT_TYPES.motivationLetter.label}, up to 10 MB. Example file name: MotivationLetter_JohnDoe
-              </>)}
+            <FormField label="Motivation letter" {...fieldProps("motivation")}
+              hint="Why do you want to volunteer for the NMU Alumni Association, and what ideas or contributions will you bring? Type or paste your letter here.">
+              <textarea {...a11y("motivation", true)} rows={10} maxLength={MAX_MOTIVATION} value={answers.motivation} onChange={(e) => set({ motivation: e.target.value })} />
+              <p className={styles.count}>{answers.motivation.length} of {MAX_MOTIVATION} characters</p>
+            </FormField>
             <div>
               <label className={styles.confirm}>
                 <input {...a11y("confirmation")} type="checkbox" checked={confirmed}
@@ -320,7 +330,7 @@ export default function VolunteerForm({ user, onSubmitted, onRecheck }: Props) {
           {submit.isPending ? <Loader inline label="Sending…" /> : step < STEPS.length - 1 ? "Continue" : "Submit application"}
         </button>
       </div>
-      {submit.isPending && <p className={styles.hint} role="status">Uploading your documents. Please keep this page open.</p>}
+      {submit.isPending && <p className={styles.hint} role="status">Uploading your certificate. Please keep this page open.</p>}
     </form>
   );
 }
