@@ -51,7 +51,7 @@
 .subheading {
   font-size: clamp(1rem, 2vw, 1.25rem);
   /* muted-foreground is the closest token to slate-300 on dark bg */
-  color: var(--muted-foreground);
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 2.5rem;
   max-width: 48rem;
   margin-left: auto;

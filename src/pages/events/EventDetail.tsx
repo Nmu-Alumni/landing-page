@@ -47,7 +47,7 @@ function EventDetailContent() {
       ? detailMetadata(
         `/events/${event._id}`,
         event.title,
-        event.description?.trim().replace(/\s+/g, " ").slice(0, 160) || "Find event information and registration details from the NMU Alumni Network.",
+        event.description?.trim().replace(/\s+/g, " ").slice(0, 160) || "Find event information and registration details from the NMU Alumni Association.",
         { image: safeEventUrl(event.coverImageUrl) },
       )
       : entryMetadata("/events"));
@@ -59,21 +59,19 @@ function EventDetailContent() {
       {event && !detail.isError && <article className={styles.detail}>
         <header className={`${styles.detailHero} ${!safeEventUrl(event.coverImageUrl) ? styles.noCover : ""}`}>
           <div className={styles.detailIntro}>
-            <span className={styles.eyebrow}>{eventTypes[event.type] ?? "Alumni event"}</span>
             <h1>{event.title}</h1>
-            <p>{eventDate(event.startDate)} &middot; {event.format} &middot; {eventStarted(event, now) ? "Past event" : "Upcoming event"}</p>
+            <p>{eventTypes[event.type] ?? "Alumni event"} &middot; {eventDate(event.startDate)} &middot; {event.format} &middot; {eventStarted(event, now) ? "Past event" : "Upcoming event"}</p>
             <a href="#event-information" className={styles.detailJump}>Discover the event <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
           {safeEventUrl(event.coverImageUrl) && <figure className={styles.coverFrame}><img className={styles.cover} src={safeEventUrl(event.coverImageUrl)} alt={event.title} /></figure>}
         </header>
         <div className={styles.detailBody} id="event-information">
         <div className={styles.eventOverview}>
-        <span className={styles.eyebrow}>01 / The gathering</span>
         <h2>About this event</h2>
         <p className={styles.description}>{event.description || "Further event information will be shared by the organizer."}</p>
         </div>
         <aside className={styles.eventInformation} aria-label="Event information and registration">
-        <span className={styles.eyebrow}>Plan your visit</span>
+        <h2>Event details</h2>
         <dl className={styles.facts}>
           <dt>Starts</dt><dd>{eventDate(event.startDate)} at {eventDate(event.startDate, true)} WAT (Africa/Lagos)</dd>
           {event.endDate && <><dt>Ends</dt><dd>{eventDate(event.endDate)} at {eventDate(event.endDate, true)} WAT</dd></>}

@@ -3,7 +3,7 @@ import styles from "./OurStorySection.module.css";
 import graduatesImage from "../../../../assets/images/png/about-img.png";
 
 const milestones = [
-  { mark: "2018", text: "Nigeria Maritime University is established in Okerenkoko, Delta State, as West Africa’s first university dedicated solely to maritime education." },
+  { mark: "2018", text: "Nigeria Maritime University is established in Okerenkoko, Delta State, as Nigeria’s first maritime university." },
   { mark: "Pioneers", text: "The first cohorts graduate, and the need for a structured alumni network becomes clear." },
   { mark: "NMUAA", text: "The association is formed to connect graduates with each other, the university, industry and the international maritime community." },
   { mark: "Ahead", text: "Everything we build, we build for those who come after us." },
@@ -14,7 +14,6 @@ const OurStorySection = () => {
     <section id="our-story" className={`${shared.section} ${shared.paper}`} aria-labelledby="our-story-title">
       <div className={shared.inner}>
         <header className={shared.head}>
-          <span className={shared.index}><b>02</b>Our history</span>
           <div>
             <h2 id="our-story-title" className={shared.title}>Our story</h2>
             <p className={shared.lede}>
@@ -41,7 +40,7 @@ const OurStorySection = () => {
         </div>
 
         <blockquote className={styles.quote}>
-          <p>“We are the graduates of the first maritime university in Nigeria and West Africa. Our legacy is not just behind us. It is ahead of us.”</p>
+          <p>“We are the graduates of Nigeria’s first maritime university. Our legacy is not just behind us. It is ahead of us.”</p>
         </blockquote>
       </div>
     </section>

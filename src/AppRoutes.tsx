@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/home/Home";
 import Layout from "./components/layout/Layout";
@@ -6,7 +6,6 @@ import About from "./pages/about/About";
 import Events from "./pages/events/Events";
 import EventDetail from "./pages/events/EventDetail";
 import MyEvents from "./pages/events/MyEvents";
-// import Leadership from "./pages/leadership/Leadership";
 import PendingApproval from "./pages/pending-approval/PendingApproval";
 import NotFound from "./pages/not-found/NotFound";
 import MembersPage from "./pages/members-page/MembersPage";
@@ -28,7 +27,6 @@ import Jobs from "./pages/jobs/Jobs";
 import BusinessDirectory from "./pages/business-directory/BusinessDirectory";
 import BusinessDetail from "./pages/business-detail/BusinessDetail";
 import ProtectedRoute from "./components/protected-route/ProtectedRoute";
-import Leadership from "./pages/leadership/Leadership";
 
 const AppRoutes = () => {
   return (
@@ -72,7 +70,7 @@ const AppRoutes = () => {
         <Route path="/volunteer" element={<Volunteer />} />
         <Route path="/directory" element={<Directory />} />
         <Route path="/jobs" element={<Jobs />} />
-        <Route path="/leaderships" element={<Leadership />} />
+        <Route path="/leaderships" element={<Navigate to="/leadership" replace />} />
         <Route path="/business-directory" element={<BusinessDirectory />} />
         <Route path="/business-directory/:id" element={<BusinessDetail />} />
 

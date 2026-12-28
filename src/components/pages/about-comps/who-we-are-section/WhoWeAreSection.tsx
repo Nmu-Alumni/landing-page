@@ -20,7 +20,6 @@ const WhoWeAreSection = () => {
     <section id="who-we-are" className={shared.section} aria-labelledby="who-we-are-title">
       <div className={shared.inner}>
         <header className={shared.head}>
-          <span className={shared.index}><b>01</b>Our identity</span>
           <h2 id="who-we-are-title" className={shared.title}>Who we are</h2>
         </header>
 
@@ -28,8 +27,7 @@ const WhoWeAreSection = () => {
           <div className={styles.copy}>
             <p className={styles.lead}>
               The Nigeria Maritime University Alumni Association (NMUAA) is the official alumni body of
-              Nigeria Maritime University, Okerenkoko, the first dedicated maritime university in Nigeria
-              and West Africa.
+              Nigeria Maritime University, Okerenkoko, Nigeria’s first maritime university.
             </p>
             <p>
               We are a body of Incorporated Trustees, registered under Part F of the Companies and Allied

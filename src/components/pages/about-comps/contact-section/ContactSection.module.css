@@ -1,5 +1,4 @@
-.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px; }
-.layout > div:first-child { grid-column: 2; }
+.layout { max-width: 640px; }
 
 .channels { margin: 0; }
 .channels > div { padding: 16px 0; border-top: 1px solid rgba(10, 37, 64, 0.14); }
@@ -45,11 +44,8 @@
 .submitRow small { font-size: 13px; color: #6b7a89; }
 
 @media (max-width: 1100px) {
-  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
-  .layout > div:first-child { grid-column: 1; }
 }
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; gap: 36px; }
   .form { padding: 24px 20px; }
   .pair { grid-template-columns: 1fr; }
 }

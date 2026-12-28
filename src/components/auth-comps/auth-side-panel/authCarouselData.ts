@@ -23,7 +23,7 @@ export const AUTH_CAROUSEL: CarouselSlide[] = [
     image: campusImage,
     title: "Where It All Began",
     subtitle:
-      "The pioneer dedicated maritime university in Nigeria and West Africa.",
+      "Nigeria's first maritime university.",
     position: "60% center",
   },
   {

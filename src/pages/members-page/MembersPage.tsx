@@ -85,7 +85,6 @@ const MembersPage = () => {
       <section className={layout.hero} aria-labelledby="leadership-title">
         <div className={layout.heroGrid}>
           <div className={layout.heroInner}>
-            <span className={layout.eyebrow}>Alumni leadership</span>
             <h1 id="leadership-title">United in service.<br /><em>Leading together.</em></h1>
             <p>Meet the elected officers, directors and members guiding the Nigeria Maritime University Alumni Association.</p>
             <div className={layout.heroActions}>
@@ -96,7 +95,7 @@ const MembersPage = () => {
           </div>
           {spotlight[0] && <figure className={styles.heroPortrait}>
             <img src={spotlight[0].image} alt={spotlight[0].name} fetchPriority="high" />
-            <figcaption><span>{spotlight[0].title} / {spotlight[0].tenure}</span><Link to={`/leadership/${spotlight[0].id}`}>{spotlight[0].name} <ArrowRight size={16} aria-hidden="true" /></Link></figcaption>
+            <figcaption><span>{spotlight[0].title}, {spotlight[0].tenure}</span><Link to={`/leadership/${spotlight[0].id}`}>{spotlight[0].name} <ArrowRight size={16} aria-hidden="true" /></Link></figcaption>
           </figure>}
         </div>
       </section>
@@ -110,7 +109,7 @@ const MembersPage = () => {
       {/* Leadership Spotlight */}
       <section className={styles.spotlightSection} id="executive-leadership" aria-labelledby="executive-title">
         <div className={styles.container}>
-          <div className={styles.sectionHeading}><span className={layout.eyebrow}>01 / At the helm</span><h2 id="executive-title">Executive leadership</h2><p>Meet the officers leading our association and serving our alumni community.</p></div>
+          <div className={styles.sectionHeading}><h2 id="executive-title">Executive leadership</h2><p>Meet the officers leading our association and serving our alumni community.</p></div>
           <div className={styles.spotlightGrid}>
             {spotlight.map((m, i) => (
               <Link
@@ -136,7 +135,6 @@ const MembersPage = () => {
       </section>
 
       <div className={layout.sectionIntro} id="leadership-directory">
-        <span className={layout.eyebrow}>02 / The people behind our progress</span>
         <h2>Our leadership &amp; members</h2>
         <p>Find a familiar face, discover a role, and learn more about the people serving our network.</p>
       </div>
@@ -202,8 +200,8 @@ const MembersPage = () => {
               className={styles.select}
             >
               <option value="role">Rank (default)</option>
-              <option value="name-asc">Name A–Z</option>
-              <option value="name-desc">Name Z–A</option>
+              <option value="name-asc">Name A to Z</option>
+              <option value="name-desc">Name Z to A</option>
             </select>
           </div>
         </div>

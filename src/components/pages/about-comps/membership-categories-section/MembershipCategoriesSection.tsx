@@ -53,7 +53,6 @@ const MembershipCategoriesSection = () => {
     <section id="membership" className={`${shared.section} ${shared.paper}`} aria-labelledby="membership-title">
       <div className={shared.inner}>
         <header className={shared.head}>
-          <span className={shared.index}><b>04</b>Join the network</span>
           <div>
             <h2 id="membership-title" className={shared.title}>Membership categories</h2>
             <p className={shared.lede}>

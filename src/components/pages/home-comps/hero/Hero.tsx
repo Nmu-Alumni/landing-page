@@ -20,9 +20,8 @@ export default function Hero() {
           Connecting Maritime Leaders Across Generations
         </h1>
         <p className={styles.subheading}>
-          The official alumni network of Nigeria Maritime University — the first
-          dedicated maritime university in Nigeria and West Africa. Okerenkoko,
-          Delta State.
+          The official alumni association of Nigeria Maritime University, Okerenkoko,
+          Delta State. Nigeria's first maritime university.
         </p>
         <div className={styles.cta}>
           <Link to="/register">

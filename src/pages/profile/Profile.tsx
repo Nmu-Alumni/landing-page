@@ -213,7 +213,6 @@ const Profile = () => {
             />
           </div>
           <div className={styles.identity}>
-            <p className={styles.eyebrow}>Member profile</p>
             <h1>{user.fullName}</h1>
             <div className={styles.badgeRow}>
               {user.memberType && <span className={styles.badge}>{user.memberType}</span>}

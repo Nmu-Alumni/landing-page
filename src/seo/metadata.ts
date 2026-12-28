@@ -3,7 +3,7 @@ import logo from "../assets/images/svg/Asset 7@2x.png";
 import { allMembers } from "../mockdata/membersData";
 import { SPOTLIGHTS } from "../components/pages/home-comps/spotlight/spotlightData";
 
-const siteName = "NMU Alumni Network";
+const siteName = "NMU Alumni Association";
 const organizationName = "Nigeria Maritime University Alumni Association";
 export const siteOrigin = new URL(
   import.meta.env.VITE_SITE_URL || "https://nmuaa.org",
@@ -60,10 +60,9 @@ export const publicPages = [
       ],
     },
   },
-  page("/about", "About the NMU Alumni Association", "Learn about the mission and work of the Nigeria Maritime University Alumni Association and how it connects graduates of NMU."),
-  page("/leadership", "Alumni Leadership", "Meet the executives, directors, and trustees serving the Nigeria Maritime University Alumni Association."),
+  page("/about", "About Us", "Learn about the mission and work of the Nigeria Maritime University Alumni Association and how it connects graduates of NMU."),
+  page("/leadership", "Alumni Leadership", "Meet the executives and directors serving the Nigeria Maritime University Alumni Association."),
   page("/deputy-directors", "Deputy Directors", "Meet the deputy directors supporting the Nigeria Maritime University Alumni Association and read their biographies."),
-  page("/leaderships", "Alumni Governance", "Learn about NMU Alumni Association governance, including the National Executive Council, Board of Trustees, and election bodies."),
   page("/events", "Alumni Events", "Explore Nigeria Maritime University alumni reunions, seminars, maritime summits, and other gatherings."),
   page("/news", "Alumni News & Blog", "Read Nigeria Maritime University alumni news, announcements, community stories, and perspectives on maritime affairs."),
   page("/gallery", "Campus & Alumni Photo Gallery", "Explore photographs of campus life, cadet activities, and events at Nigeria Maritime University."),

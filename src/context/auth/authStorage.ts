@@ -26,7 +26,7 @@ const DEMO_USER: AuthUser = {
   currentRole: "Navigation Officer",
   company: "Nigerian Navy",
   location: "Lagos, Nigeria",
-  bio: "This is a demo account seeded for exploring the NMU Alumni Network.",
+  bio: "This is a demo account seeded for exploring the NMU Alumni Association.",
   createdAt: new Date().toISOString(),
 };
 

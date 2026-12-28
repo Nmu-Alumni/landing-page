@@ -18,13 +18,13 @@ export function Footer() {
           <div className={styles.logoSection}>
             <Link to="/" className={styles.logoLink}>
               <div className={styles.logoIcon}>
-                <img src={logo} alt="NMU Alumni Network home" />
+                <img src={logo} alt="NMU Alumni Association home" />
               </div>
             </Link>
 
             <p className={styles.description}>
-              Nigeria Maritime University, Okerenkoko. The pioneer paramilitary
-              maritime institution in Nigeria.
+              Nigeria Maritime University, Okerenkoko, Delta State. Nigeria's
+              first maritime university.
             </p>
           </div>
 
@@ -140,7 +140,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className={styles.bottomBar}>
           <p>
-            © {new Date().getFullYear()} NMU Alumni Network. All rights
+            © {new Date().getFullYear()} NMU Alumni Association. All rights
             reserved.
           </p>
 

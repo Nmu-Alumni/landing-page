@@ -47,9 +47,8 @@ const Gallery = () => {
       <section className={layout.hero} aria-labelledby="gallery-title">
         <div className={layout.heroGrid}>
           <div className={layout.heroInner}>
-            <span className={layout.eyebrow}>Photo gallery</span>
             <h1 id="gallery-title">Shared experiences.<br /><em>Lasting memories.</em></h1>
-            <p>Moments from campus life, graduations, reunions and events across the NMU Alumni Network.</p>
+            <p>Moments from campus life, graduations, reunions and events across the NMU Alumni Association.</p>
             <div className={layout.heroActions}><a href="#gallery-collection">Explore the gallery <ArrowDown size={16} aria-hidden="true" /></a><Link to="/events">Discover events</Link></div>
           </div>
           <GalleryHero />
@@ -57,7 +56,6 @@ const Gallery = () => {
       </section>
 
       <div className={layout.sectionIntro} id="gallery-collection">
-        <span className={layout.eyebrow}>01 / In pictures</span>
         <h2>A community to remember</h2>
         <p>Browse our collection. Select a photograph to take a closer look.</p>
       </div>

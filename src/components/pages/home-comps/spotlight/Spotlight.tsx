@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Award, Quote, Share2, Sparkles, UserRound } from "lucide-react";
+import { ArrowRight, Award, Quote, Share2, UserRound } from "lucide-react";
 import styles from "./Spotlight.module.css";
 import { SPOTLIGHTS } from "./spotlightData";
 import { shareSpotlight } from "./shareSpotlight";
@@ -27,10 +27,6 @@ export default function Spotlight() {
     <section className={styles.section} id="spotlight" ref={sectionRef} aria-labelledby="spotlight-heading">
       <div className={styles.container}>
         <header className={styles.header}>
-          <div className={styles.eyebrow}>
-            <Sparkles size={16} aria-hidden="true" />
-            Spotlight
-          </div>
           <h2 id="spotlight-heading" className={styles.heading}>Recognizing Our Own</h2>
           <p className={styles.intro}>
             Each month we celebrate one alumnus and one cadet whose work and character reflect the best of NMU.

@@ -2,7 +2,7 @@
 .featureImageLink { display:block; overflow:hidden; }
 .featureImageLink img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
 .featuredContent { padding:24px 0 0; }
-.featuredBadge { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.13em; color:#e6cf8f; margin-bottom:14px; }
+.featuredBadge { display:block; font-size:14px; font-weight:600; color:#e6cf8f; margin-bottom:12px; }
 .featuredContent h2 { font-size:24px; font-weight:600; line-height:1.35; letter-spacing:-.025em; }
 .featuredContent h2 a { color:white; text-decoration:none; }
 .featuredContent h2 a:hover { color:#e6cf8f; }
@@ -28,7 +28,7 @@
   .container { padding:0 20px; }
 }
 @media(max-width:700px) {
-  .controlsInner { flex-direction:column; align-items:stretch; gap:12px; }
+  .controlsInner { flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:12px; }
   .searchWrap { flex:auto; }
   .tabs { flex-wrap:nowrap; overflow-x:auto; }
   .grid { grid-template-columns:1fr; }

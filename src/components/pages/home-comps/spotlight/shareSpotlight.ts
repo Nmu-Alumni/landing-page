@@ -8,7 +8,7 @@ export const spotlightUrl = (person: SpotlightPerson) =>
 /** Opens the phone's share sheet where available; otherwise copies the link. */
 export async function shareSpotlight(person: SpotlightPerson) {
   const url = spotlightUrl(person);
-  const title = `${person.type} of the Month${person.name ? `: ${person.name}` : ""} | NMU Alumni Network`;
+  const title = `${person.type} of the Month${person.name ? `: ${person.name}` : ""} | NMU Alumni Association`;
   if (navigator.share) {
     try {
       await navigator.share({ title, url });

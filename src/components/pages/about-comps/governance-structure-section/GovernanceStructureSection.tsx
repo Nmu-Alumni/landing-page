@@ -14,7 +14,7 @@ const assembly: Organ = {
 
 const organs: Organ[] = [
   { role: "Fiduciary", title: "Board of Trustees", short: "BOT", description: "Holds the association’s assets in trust and ensures constitutional compliance." },
-  { role: "Executive", title: "National Executive Council", short: "NEC", description: "18 elected officers who run the day-to-day operations of the association." },
+  { role: "Executive", title: "National Executive Council", short: "NEC", description: "The elected officers who run the day-to-day operations of the association." },
   { role: "Electoral", title: "National Alumni Electoral Commission", short: "NALECO", description: "An independent organ that conducts all elections of the association." },
   { role: "Judicial", title: "Ethics & Disciplinary Tribunal", short: "EDT", description: "Hears and decides all disciplinary matters brought before it." },
 ];
@@ -42,7 +42,6 @@ const GovernanceStructureSection = () => {
     <section id="governance" className={shared.section} aria-labelledby="governance-title">
       <div className={shared.inner}>
         <header className={shared.head}>
-          <span className={shared.index}><b>05</b>How we’re governed</span>
           <div>
             <h2 id="governance-title" className={shared.title}>Governance structure</h2>
             <p className={shared.lede}>

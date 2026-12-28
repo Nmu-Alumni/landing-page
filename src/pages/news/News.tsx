@@ -63,9 +63,8 @@ const News = () => {
       <section className={layout.hero} aria-labelledby="news-title">
         <div className={layout.heroGrid}>
           <div className={layout.heroInner}>
-            <span className={layout.eyebrow}>News &amp; Blog</span>
             <h1 id="news-title">Our community.<br /><em>Our stories.</em></h1>
-            <p>Stories, updates and career milestones from the Nigeria Maritime University Alumni Network.</p>
+            <p>Stories, updates and career milestones from the Nigeria Maritime University Alumni Association.</p>
             <div className={layout.heroActions}><a href="#news-stories">Explore stories <ArrowDown size={16} aria-hidden="true" /></a><Link to="/gallery">View our gallery</Link></div>
           </div>
           {featuredQuery.isPending && <div className={styles.featureSkeleton} role="status" aria-label="Loading featured article" />}
@@ -75,7 +74,7 @@ const News = () => {
           {featured && <article className={styles.heroFeature}>
             <Link to={postPath(featured.slug)} className={styles.featureImageLink} tabIndex={-1} aria-hidden="true"><PostImage src={featured.coverImageUrl} eager /></Link>
             <div className={styles.featuredContent}>
-              <span className={styles.featuredBadge}>In focus / {postCategories[featured.category]}</span>
+              <span className={styles.featuredBadge}>{postCategories[featured.category]}</span>
               <h2><Link to={postPath(featured.slug)}>{featured.title}</Link></h2>
               {featured.metaDescription && <p>{featured.metaDescription}</p>}
               <div className={styles.featuredMeta}>{featured.author?.fullName && <span>{featured.author.fullName}</span>}{featured.publishedAt && <span>{postDate(featured.publishedAt)}</span>}</div>
@@ -85,7 +84,6 @@ const News = () => {
       </section>
 
       <div className={layout.sectionIntro} id="news-stories">
-        <span className={layout.eyebrow}>01 / From the network</span>
         <h2>Stories worth sharing</h2>
         <p>Discover the latest news, alumni achievements and perspectives from our community.</p>
       </div>

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Ship, CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import styles from "./AboutNetwork.module.css";
 import { Button } from "../../../ui/button/Button";
 import aboutImg from '../../../../assets/images/png/about-img.png'
@@ -16,22 +16,16 @@ export default function AboutNetwork() {
       <div className={styles.container}>
         {/* Left — text */}
         <div className={styles.textCol}>
-          <div className={styles.eyebrow}>
-            <Ship size={18} />
-            Our Mission
-          </div>
-
           <h2 className={styles.heading}>
-            More Than a Degree — A Lifelong Fellowship
+            What the association does
           </h2>
 
           <p className={styles.body}>
-            Nigeria Maritime University, Okerenkoko — the first dedicated maritime 
-            university in Nigeria and West Africa — represents the pinnacle of maritime 
-            education on the continent.
+            Nigeria Maritime University, Okerenkoko, Delta State, is Nigeria's first
+            maritime university.
           </p>
           <p className={styles.body}>
-            Our Alumni Network exists to foster unity, professional excellence, and 
+            The association exists to foster unity, professional excellence, and 
             lifelong connections among graduates working across global shipping, 
             ports, energy, and marine sectors. We uphold the highest standards of the 
             maritime profession as guided by IMO conventions and STCW.
@@ -58,7 +52,7 @@ export default function AboutNetwork() {
           <div className={styles.imgDecor} />
           <img
             src={aboutImg}
-            alt="NMU Graduation Ceremony"
+            alt="NMU graduation ceremony"
             className={styles.img}
           />
         </div>

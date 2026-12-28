@@ -49,7 +49,6 @@ const AffiliationsSection = () => {
     <section id="affiliations" className={`${shared.section} ${shared.paper}`} aria-labelledby="affiliations-title">
       <div className={shared.inner}>
         <header className={shared.head}>
-          <span className={shared.index}><b>06</b>Our affiliations</span>
           <div>
             <h2 id="affiliations-title" className={shared.title}>Industry partners &amp; regulatory bodies</h2>
             <p className={shared.lede}>The institutions and standards that shape our university and the maritime sector our alumni serve.</p>

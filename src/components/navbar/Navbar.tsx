@@ -56,7 +56,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
       }}
     >
       <div className={styles.container}>
-        <Link to="/" className={styles.logo} aria-label="NMU Alumni Network home" onClick={closeMenu}>
+        <Link to="/" className={styles.logo} aria-label="NMU Alumni Association home" onClick={closeMenu}>
           <img src={logo} alt="Nigeria Maritime University Alumni Association logo" />
         </Link>
 

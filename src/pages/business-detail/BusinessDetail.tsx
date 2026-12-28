@@ -150,7 +150,7 @@ const BusinessDetail = ({ id }: { id: string }) => {
                 </span>
               )}
               {(category || business.isFeatured) && (
-                <p className={layout.eyebrow}>
+                <p className={layout.category}>
                   {category}
                   {business.isFeatured && (
                     <span className={styles.featured}><Star size={12} aria-hidden="true" /> Featured</span>

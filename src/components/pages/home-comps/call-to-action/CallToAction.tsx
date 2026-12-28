@@ -12,12 +12,11 @@ export default function CallToAction() {
           Be Part of Nigeria's Maritime Future
         </h2>
         <p className={styles.body}>
-          Join thousands of NMU graduates shaping the oceans, ports, and
-          waterways of tomorrow.
+          Create an account to find your classmates and join your set.
         </p>
         <Link to="/register">
           <Button size="lg" className={styles.btn}>
-            Sign Up Now — It's Free
+            Create an account
           </Button>
         </Link>
       </div>

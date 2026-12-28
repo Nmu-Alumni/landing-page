@@ -8,9 +8,10 @@ export const SPOTLIGHTS: Record<"Alumnus" | "Cadet", SpotlightPerson> = {
     type: "Alumnus",
     slug: "alumnus-of-the-month",
     month: "December 2026",
+    name: "Adebayo Beatrice Iyitola",
     role: "Trainee Officer, MV Dark Knight 2",
     photo: alumnusPhoto,
-    photoAlt: "NMU alumna in orange offshore coveralls at a ship's rail overlooking the water",
+    photoAlt: "Adebayo Beatrice Iyitola in orange offshore coveralls at a ship's rail overlooking the water",
     achievement:
       "An NMU graduate building a career at sea, with hands-on experience aboard three offshore vessels and now sailing as a Trainee Officer on MV Dark Knight 2 in Nigeria's Bonga Oilfield.",
     story: `During and after my studies at the Nigerian Maritime University (NMU), I gained practical experience working aboard three offshore vessels, comprising two Platform Supply Vessels (PSVs) and one Anchor Handling Tug Supply (AHTS) vessel.

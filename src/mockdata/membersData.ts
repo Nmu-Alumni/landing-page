@@ -39,7 +39,7 @@ export const allMembers: MemberProfile[] = [
     name: "Uwaoma Lloyd Nnaemeka",
     title: "President",
     profession: "Marine Engineer | Operations & Technical Management",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: lloyd,
     rank: "1",
     shortBio:
@@ -64,7 +64,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Christopher Ogoyi Abel",
     title: "Vice President",
     profession: "Marine Engineer",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: abel,
     rank: "2",
     shortBio:
@@ -78,7 +78,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Ebikaboere Friday",
     title: "Vice President External",
     profession: "Alumni Leader",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: ebikaboere,
     rank: "3",
     shortBio: "Vice President External of the NMU Alumni Association.",
@@ -93,7 +93,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Onyeziri Adanna Favour",
     title: "Secretary",
     profession: "Nautical Science | Sailor",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: favour,
     rank: "4",
     shortBio:
@@ -108,7 +108,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     title: "Assistant Secretary",
     profession:
       "Maritime Officer | Founder, O'Nelsons Marine Consulting Services",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: abraham,
     rank: "5",
     shortBio:
@@ -124,7 +124,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Wereyesigha Michael",
     title: "Treasurer",
     profession: "Businessman | Entrepreneur",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: Wereyesigha,
     rank: "6",
     shortBio:
@@ -138,7 +138,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Confidence Onuoha",
     title: "Assistant Treasurer",
     profession: "Petroleum & Gas Engineer | Financial Advisor",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: confidence,
     rank: "7",
     shortBio:
@@ -152,7 +152,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Marycelestina Albert",
     title: "Auditor",
     profession: "Audit Analyst | Audit & Assurance Professional",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: marycelestina,
     rank: "8",
     shortBio:
@@ -169,7 +169,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     title: "Director of Finance",
     profession:
       "Tax Professional | Public Finance Practitioner | Legislative & Fiscal Policy Professional",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: philemon,
     rank: "9",
     shortBio:
@@ -183,7 +183,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Ebikonboere Betty Daniel",
     title: "Director of Communications & Media",
     profession: "Data Analyst | Communications Professional",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: betty,
     rank: "10",
     shortBio:
@@ -200,7 +200,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Bankejesu Kenny Oluwakolade",
     title: "Director of Institutional Advancement and Development",
     profession: "Petroleum & Gas Engineer | Field Engineer",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: kenny,
     rank: "11",
     shortBio:
@@ -215,7 +215,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Godstime Omada ",
     title: "Assistant Director of Institutional Advancement and Development",
     profession: "Civil Engineer",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: godstime,
     rank: "11",
     shortBio:
@@ -239,7 +239,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Kuye Micheal Oluwaseun",
     title: "Director of Welfare, Programmes & Events",
     profession: "Marine Geology | Regional Lead (North)",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: kuye,
     rank: "12",
     shortBio:
@@ -253,7 +253,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Akhabue Jennifer Ese",
     title: "Director of Career and Professional Development",
     profession: "Project Manager | Entrepreneur",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: akhabue,
     rank: "13",
     shortBio:
@@ -267,7 +267,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Omeonu Joshua",
     title: "Director of Membership & Database Management",
     profession: "Software Engineer | Digital Platforms",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: joshua,
     rank: "14",
     shortBio:
@@ -281,7 +281,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Mubarak Bashua",
     title: "Director of Mentorship and Student Relations",
     profession: "Mechanical Engineer",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: bashua,
     rank: "15",
     shortBio:
@@ -295,7 +295,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Olisemeke Azuka",
     title: "Director for Maritime Affairs",
     profession: "Maritime Labour Consultant | Seafarer",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: olisemeke,
     rank: "16",
     shortBio:
@@ -310,7 +310,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Marvelous Life Alegbemi",
     title: "Director of Institutional Advancement & Development",
     profession: "Geologist | GIS Professional | SDGs Advocate",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: marvelous,
     rank: "17",
     shortBio:
@@ -326,7 +326,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "John Paul",
     title: "Deputy Director of Welfare",
     profession: "Community Leader | Agripreneur",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: john,
     rank: "18",
     shortBio:
@@ -340,7 +340,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Ezekwe Chidimma Cynthia",
     title: "Deputy Director of Mentorship and Student Relations",
     profession: "Metering Engineer | Petroleum & Gas Engineer",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: Chidimma,
     rank: "19",
     shortBio:
@@ -355,7 +355,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Anuoluwapo Enitan Popoola",
     title: "Deputy Director of Communication and Media",
     profession: "Program Strategy & Execution | MERL",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: anuoluwapo,
     rank: "20",
     shortBio:
@@ -370,7 +370,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Nneka Favour Agadi",
     title: "Deputy Director for Education and Research",
     profession: "Graduate Research Assistant | Marine Geology",
-    tenure: "—",
+    tenure: "",
     image: nneka,
     shortBio:
       "Graduate Research Assistant at the Kansas Geological Survey, University of Kansas, studying the Dakota Aquifer System.",
@@ -385,7 +385,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Kalu Raphael",
     title: "Provost Marshal",
     profession: "Marine Economics & Finance | Pioneer Set",
-    tenure: "2026 – 2028",
+    tenure: "2026 to 2028",
     image: kalu,
     rank: "21",
     shortBio:
@@ -401,7 +401,7 @@ Uwaoma's journey reflects a combination of academic commitment, practical engine
     name: "Godwill Atonbrapaghafa Gloria",
     title: "Member",
     profession: "Marine Economics & Finance Graduate",
-    tenure: "—",
+    tenure: "",
     image: godwill,
     rank: "22",
     shortBio:

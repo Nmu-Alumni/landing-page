@@ -7,7 +7,6 @@ const JoinNetworkSection = () => {
     <section className={styles.section} aria-labelledby="join-title">
       <div className={styles.inner}>
         <div>
-          <span className={styles.kicker}>Membership</span>
           <h2 id="join-title">Ready to join the NMUAA network?</h2>
         </div>
         <div className={styles.side}>

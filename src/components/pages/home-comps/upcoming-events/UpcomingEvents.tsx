@@ -15,7 +15,7 @@ export default function UpcomingEvents() {
       <h2 className={styles.heading}>Reunions, Seminars &amp; Maritime Summits</h2>
       {query.isPending && <Loader label="Loading upcoming events..." />}
       {query.isError && <p role="alert">{query.error.message} <button onClick={() => void query.refetch()}>Try again</button></p>}
-      {query.isSuccess && !query.data.events.length && <p>No upcoming events at the moment.</p>}
+      {query.isSuccess && !query.data.events.length && <p className={styles.none}>There are no upcoming events.</p>}
       <div className={styles.grid}>{query.data?.events.map(event => <div key={event._id} className={styles.card}>
         <div className={styles.imgWrap}>
           {safeEventUrl(event.coverImageUrl) && <img src={safeEventUrl(event.coverImageUrl)} alt={event.title} className={styles.img} loading="lazy" />}

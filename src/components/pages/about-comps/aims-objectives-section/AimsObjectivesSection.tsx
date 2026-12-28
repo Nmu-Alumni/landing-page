@@ -17,7 +17,6 @@ const AimsObjectivesSection = () => {
     <section id="aims" className={shared.section} aria-labelledby="aims-title">
       <div className={shared.inner}>
         <header className={shared.head}>
-          <span className={shared.index}><b>03</b>What we stand for</span>
           <div>
             <h2 id="aims-title" className={shared.title}>Aims &amp; objectives</h2>
             <p className={shared.lede}>Eight commitments, set out in our constitution, that guide everything the association does.</p>
@@ -27,7 +26,7 @@ const AimsObjectivesSection = () => {
         <ol className={styles.list}>
           {aims.map((aim, i) => (
             <li key={aim.title}>
-              <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={styles.num}>{i + 1}</span>
               <div>
                 <h3>{aim.title}</h3>
                 <p>{aim.description}</p>

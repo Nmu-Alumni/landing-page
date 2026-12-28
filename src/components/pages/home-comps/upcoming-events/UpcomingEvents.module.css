@@ -153,3 +153,5 @@
   .section { padding: 2.5rem 0; }
   .heading { font-size: 1.6rem; margin-bottom: 1.5rem; }
 }
+
+.none { text-align: center; color: rgba(255, 255, 255, 0.85); }

@@ -27,23 +27,24 @@ type DisciplineFilter = "all" | (typeof DISCIPLINES)[number];
 const PAGE_SIZE = 12;
 const MAX_MESSAGE_LENGTH = 1000;
 
+/** Members sometimes type "Not Applicable" or "N/A" instead of leaving a field empty. */
+const filled = (value: string | null | undefined) => {
+  const text = value?.trim() ?? "";
+  return /^(not applicable|n\/?a|none|nil|-+)\.?$/i.test(text) ? "" : text;
+};
+
 const apiToMentor = (mentor: ApiMentor): MentorProfile => ({
   id: mentor.id,
   name: mentor.fullName,
-  photo:
-    mentor.avatarUrl ||
-    `https://ui-avatars.com/api/?name=${encodeURIComponent(
-      mentor.fullName
-    )}&background=0A2540&color=fff&size=300&bold=true`,
-  discipline: mentor.department || mentor.discipline || "NMU Alumni",
-  role: mentor.currentRole || "Alumnus",
-  company: mentor.company || "",
+  photo: mentor.avatarUrl || "",
+  discipline: mentor.department || mentor.discipline || "NMU graduate",
+  role: filled(mentor.currentRole),
+  company: filled(mentor.company),
+  location: filled(mentor.location),
   graduationYear: mentor.graduationYear ? String(mentor.graduationYear) : "",
   yearsExperience: "",
-  expertiseTags: mentor.mentorExpertise.length
-    ? mentor.mentorExpertise
-    : mentor.department ? [mentor.department] : [],
-  bio: mentor.bio || "A registered member of the NMU Alumni Network.",
+  expertiseTags: mentor.mentorExpertise.map((tag) => filled(tag).replace(/\.$/, "")).filter(Boolean),
+  bio: filled(mentor.bio),
   isMember: true,
 });
 
@@ -189,8 +190,7 @@ const Mentorship = () => {
         <div className={`${layout.heroInner} ${layout.listingHeroInner}`}>
           <h1 id="mentors-title">Find a <em>mentor</em></h1>
           <p>
-            Connect one-on-one with alumni who've walked the path before you —
-            from the bridge to the boardroom.
+            Ask an NMU graduate for advice on your course, your career or life at sea.
           </p>
           <div className={layout.heroActions}>
             <a href="#browse-mentors">Browse mentors</a>

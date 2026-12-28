@@ -154,6 +154,7 @@ export interface MentorProfile {
   discipline: string;
   role: string;
   company: string;
+  location?: string;
   graduationYear: string;
   yearsExperience: string;
   expertiseTags: string[];

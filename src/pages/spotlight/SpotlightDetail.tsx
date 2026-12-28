@@ -19,7 +19,6 @@ export default function SpotlightDetail() {
     <div className={layout.page}>
       <section className={layout.hero} aria-labelledby="spotlight-title">
         <div className={layout.listingHeroInner}>
-          <p className={layout.eyebrow}>{title} · {person.month}</p>
           <h1 id="spotlight-title">{person.name || title}</h1>
         </div>
       </section>

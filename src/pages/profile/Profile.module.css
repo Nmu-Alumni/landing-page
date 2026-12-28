@@ -71,15 +71,6 @@
 .avatarEditBtn:hover { background: #f4e0a9; }
 .avatarError { margin-top: 8px; color: #ffb9ba; font-size: .875rem; }
 
-.eyebrow {
-  margin-bottom: 8px;
-  color: #e6cf8f;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
-
 .identity h1 {
   margin-bottom: 14px;
   font-size: clamp(1.8rem, 4.5vw, 3.65rem);
