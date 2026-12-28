@@ -73,6 +73,8 @@ export type GalleryCategory =
 export interface GalleryImage {
   id: string;
   src: string;
+  width: number;
+  height: number;
   caption: string;
   category: GalleryCategory;
   date?: string;

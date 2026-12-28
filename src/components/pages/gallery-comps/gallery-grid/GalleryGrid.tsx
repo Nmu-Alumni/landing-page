@@ -1,13 +1,41 @@
-import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import styles from "./GalleryGrid.module.css";
+import { arrange, type LayoutName } from "./galleryLayout";
 import type { GalleryImage } from "../../../../types";
 
 interface Props {
   images: GalleryImage[];
+  layout: LayoutName;
 }
 
-const GalleryGrid = ({ images }: Props) => {
+const ratio = (image: GalleryImage) => image.width / image.height;
+
+/** Photos in a row share one height because each takes width in proportion to its shape. */
+const shape = (value: number) => ({ "--ratio": value }) as CSSProperties;
+
+function Tile({ image, onOpen, className = "" }: { image: GalleryImage; onOpen: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      className={`${styles.tile} ${ratio(image) > 1 ? styles.wide : ""} ${className}`}
+      style={shape(ratio(image))}
+      data-reveal
+      onClick={onOpen}
+      aria-label={`View photo: ${image.caption}`}
+    >
+      <span className={styles.frame}>
+        <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" />
+      </span>
+      <span className={styles.caption}>{image.caption}</span>
+    </button>
+  );
+}
+
+const GalleryGrid = ({ images: selection, layout }: Props) => {
+  const blocks = useMemo(() => arrange(selection, layout), [selection, layout]);
+  // The full-screen view moves through the photos in the order they appear on the page.
+  const images = useMemo(() => blocks.flatMap((block) => block.photos), [blocks]);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const close = useCallback(() => setActiveIndex(null), []);
@@ -50,28 +78,46 @@ const GalleryGrid = ({ images }: Props) => {
 
   return (
     <>
-      <div className={styles.grid}>
-        {images.map((image, index) => (
-          <button
-            key={image.id}
-            type="button"
-            className={styles.tile}
-            data-reveal
-            onClick={() => setActiveIndex(index)}
-            aria-label={`View photo: ${image.caption}`}
-          >
-            <img
-              src={image.src}
-              alt={image.caption}
-              loading="lazy"
-              className={styles.tileImg}
-            />
-            <div className={styles.tileOverlay}>
-              <ZoomIn size={22} />
-              <span>{image.caption}</span>
+      <div className={styles.wall}>
+        {blocks.map(({ kind, photos }) => {
+          const tile = (image: GalleryImage, className?: string) => (
+            <Tile key={image.id} image={image} className={className} onOpen={() => setActiveIndex(images.indexOf(image))} />
+          );
+          const key = photos[0].id;
+
+          if (kind === "feature") {
+            const [main, ...side] = photos;
+            return (
+              <div key={key} className={styles.feature}>
+                {tile(main)}
+                <div className={styles.side} style={shape(1 / side.reduce((sum, image) => sum + 1 / ratio(image), 0))}>
+                  {side.map((image) => tile(image))}
+                </div>
+              </div>
+            );
+          }
+
+          if (kind === "story") {
+            const [main, ...rest] = photos;
+            return (
+              <div key={key} className={styles.story}>
+                {tile(main)}
+                <div className={styles.panel} data-reveal>
+                  <h3>{main.caption}</h3>
+                  <p>{main.category}{main.date && `, ${main.date}`}</p>
+                </div>
+                {rest.map((image) => tile(image))}
+              </div>
+            );
+          }
+
+          const total = photos.reduce((sum, image) => sum + ratio(image), 0);
+          return (
+            <div key={key} className={`${styles.row} ${styles[kind]}`} style={{ maxWidth: `${Math.round(total * 560)}px` }}>
+              {photos.map((image) => tile(image))}
             </div>
-          </button>
-        ))}
+          );
+        })}
       </div>
 
       {active && (

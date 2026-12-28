@@ -8,10 +8,10 @@ import styles from "./GalleryHero.module.css";
 
 // Use the four AI-enhanced versions selected for the header, in upload order.
 const photos = [
-  { id: "portrait-1", src: portraitOne, caption: "A cadet in service whites on the campus grounds", category: "Our community" },
-  { id: "portrait-2", src: portraitTwo, caption: "A moment by the campus flagpoles", category: "Campus life" },
-  { id: "portrait-3", src: portraitThree, caption: "Cadets gathered in ceremonial whites", category: "Shared moments" },
-  { id: "portrait-4", src: portraitFour, caption: "Standing proud in maritime colours", category: "Our community" },
+  { id: "portrait-1", src: portraitOne, caption: "A cadet in service whites on the campus grounds" },
+  { id: "portrait-2", src: portraitTwo, caption: "A moment by the campus flagpoles" },
+  { id: "portrait-3", src: portraitThree, caption: "Cadets gathered in ceremonial whites" },
+  { id: "portrait-4", src: portraitFour, caption: "Standing proud in maritime colours" },
 ];
 const INTERVAL = 3000;
 
@@ -42,21 +42,16 @@ export default function GalleryHero() {
   };
 
   return <section className={styles.carousel} aria-roledescription="carousel" aria-label="Gallery highlights">
-    <div className={styles.topline}><span>NMU / THE PHOTO JOURNAL</span><span className={styles.live}><i aria-hidden="true" />Our people, our pride</span></div>
-    <div className={styles.stack}>
       <div className={styles.stage}>
         {photos.map((photo, index) => <figure key={photo.id}
           className={`${styles.slide} ${active === index ? styles.active : ""}`}
           aria-hidden={active !== index} aria-label={`${index + 1} of ${photos.length}`} aria-roledescription="slide">
           <img src={photo.src} alt={photo.caption} fetchPriority={index === 0 ? "high" : "auto"} />
         </figure>)}
-        <span className={styles.photoLabel}>{photos[active].category}</span>
         <div className={styles.caption} aria-live={playing ? "off" : "polite"}>
-          <span>THE MOMENTS THAT CONNECT US</span>
           <p key={active}>{photos[active].caption}</p>
         </div>
       </div>
-    </div>
     <div className={styles.bottomline}>
       <div className={styles.dots} aria-label="Choose a photograph">
         {photos.map((photo, index) => <button key={photo.id} type="button" onClick={() => select(index)} aria-label={`Show photo ${index + 1}`} aria-current={active === index ? "true" : undefined} className={active === index ? styles.currentDot : ""} />)}

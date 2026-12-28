@@ -1,78 +1,81 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: 1.25rem;
-}
+/* A photo wall made of differently shaped blocks. Photos keep their own shape (see galleryLayout.ts). */
+.wall { --gap: 16px; display: flex; flex-direction: column; gap: calc(var(--gap) * 2.5); }
+.row, .feature, .story { display: flex; gap: var(--gap); width: 100%; }
 
 .tile {
-  position: relative;
-  padding: 0;
-  border: none;
-  cursor: pointer;
-  border-radius: 20px;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--muted);
-}
-
-.tileImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.tileOverlay {
-  position: absolute;
-  inset: 0;
+  flex: var(--ratio) 1 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem;
-  text-align: center;
-  color: #fff;
-  background: linear-gradient(
-    to top,
-    rgba(10, 37, 64, 0.85) 0%,
-    rgba(10, 37, 64, 0.1) 55%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  text-align: left;
 }
+.tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 20px; }
+.frame { display: block; flex: none; width: 100%; aspect-ratio: var(--ratio); overflow: hidden; border-radius: 20px; background: var(--muted); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(.2, .7, .2, 1); }
+.caption { display: block; margin-top: 12px; font-size: 0.9375rem; line-height: 1.45; color: #4a5b6c; }
 
-.tileOverlay span {
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.4;
+/* Feature: one large photo with smaller ones stacked beside it, captions on the photo. */
+.feature .tile { position: relative; }
+.side { flex: var(--ratio) 1 0; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.side .tile { flex: 1 1 0; min-height: 0; }
+.side .frame { position: absolute; inset: 0; aspect-ratio: auto; }
+.feature .caption {
+  position: absolute; inset: auto 0 0; margin: 0; padding: 48px 20px 18px;
+  border-radius: 0 0 20px 20px; color: #fff;
+  background: linear-gradient(transparent, rgba(7, 26, 42, 0.8));
 }
+.feature > .tile .caption { padding: 72px 28px 26px; font-size: 1.25rem; font-weight: 600; }
+
+/* Story: a photo with its caption written large in a panel. */
+.story .caption { display: none; }
+.panel {
+  flex: 0.72 1 0; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0;
+  padding: 28px; border-radius: 20px; background: var(--primary); color: #fff;
+}
+.panel h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.3; }
+.panel p { margin-top: 12px; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.72); }
+
+/* Strip: small photos close together. */
+.strip { --gap: 10px; }
+.strip .frame { border-radius: 14px; }
+.strip .caption { font-size: 0.875rem; }
 
 @media (hover: hover) and (pointer: fine) {
-  .tile:hover .tileImg {
-    transform: scale(1.08);
-  }
-
-  .tile:hover .tileOverlay {
-    opacity: 1;
-  }
+  .tile:hover .frame img { transform: scale(1.04); }
 }
 
-@media (hover: none) {
-  .tileOverlay {
-    opacity: 1;
-    background: linear-gradient(
-      to top,
-      rgba(10, 37, 64, 0.85) 0%,
-      transparent 60%
-    );
-    justify-content: flex-end;
-  }
+@media (max-width: 760px) {
+  .wall { --gap: 12px; }
+  .feature { flex-direction: column; }
+  .feature > .tile, .side { flex: none; width: 100%; }
+  .feature > .tile .caption { padding: 56px 18px 16px; font-size: 1.0625rem; }
+  .side { flex-direction: row; }
+  .side .tile { flex: 1 1 0; aspect-ratio: 1; }
+  .side .caption { padding: 40px 14px 12px; font-size: 0.875rem; }
 
-  .tileOverlay svg {
-    display: none;
+  .row, .story { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; }
+  .row .wide, .story .wide { grid-column: 1 / -1; }
+  .story .panel { padding: 20px; }
+  .story .panel:last-child { grid-column: 1 / -1; }
+  .row:has(> :only-child) { grid-template-columns: 1fr; }
+
+  /* The strip is swiped sideways and runs off the edge of the screen. */
+  .strip {
+    display: flex; width: auto; margin-inline: -20px; padding-inline: 20px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none;
   }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip .tile { flex: 0 0 46vw; scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame img { transition: none; }
+  .tile:hover .frame img { transform: none; }
 }
 
 .empty {

@@ -62,7 +62,7 @@ const Gallery = () => {
 
       <div className={styles.controls}>
         <div className={styles.controlsInner}>
-          {CATEGORIES.map((key) => (
+          {CATEGORIES.filter((key) => counts[key] > 0).map((key) => (
             <button
               key={key}
               type="button"
@@ -81,7 +81,7 @@ const Gallery = () => {
 
       <section className={styles.section}>
         <div className={styles.container}>
-          <GalleryGrid images={filtered} />
+          <GalleryGrid key={category} images={filtered} layout={category} />
         </div>
       </section>
     </div>
