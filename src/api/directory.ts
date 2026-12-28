@@ -25,6 +25,7 @@ export interface DirectoryFilters {
 /** React Query keys for the public directory. */
 export const directoryKeys = {
   list: (filters: DirectoryFilters) => ["directory", filters] as const,
+  whole: ["directory", "whole"] as const,
   entry: (id: string) => ["directory", "entry", id] as const,
 };
 
@@ -39,6 +40,15 @@ export const listDirectory = async (filters: DirectoryFilters = {}): Promise<{ i
     items,
     pagination: pagination ?? { total: items.length, page: filters.page ?? 1, limit: filters.limit ?? items.length, pages: 1 },
   };
+};
+
+/** Everyone in the directory. The backend sends at most 100 people at a time. */
+export const listWholeDirectory = async (): Promise<AlumniDirectoryEntry[]> => {
+  const first = await listDirectory({ page: 1, limit: 100 });
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, first.pagination.pages - 1) }, (_, i) => listDirectory({ page: i + 2, limit: 100 })),
+  );
+  return [first, ...rest].flatMap(({ items }) => items);
 };
 
 /** One alumnus by id. Rejects with ApiError status 404 if not listed. Not used yet (for a future profile page). */

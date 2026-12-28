@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, MapPin, Search } from "lucide-react";
 import styles from "./Directory.module.css";
-import { filled, tidyName, tidyPlace } from "./displayText";
+import { filled, tidyName, tidyPlace, tidyWork } from "./displayText";
 import { DISCIPLINES } from "../../constants/Disciplines";
 import { directoryKeys, listDirectory, type AlumniDirectoryEntry, type DirectoryFilters } from "../../api/directory";
 import { retryUnlessClientError } from "../../api/mentorship";
@@ -192,7 +192,7 @@ const AlumnusCard = ({ alumnus }: { alumnus: AlumniDirectoryEntry }) => {
   const [photoFailed, setPhotoFailed] = useState(false);
   const name = tidyName(alumnus.fullName);
   const course = filled(alumnus.department);
-  const work = [alumnus.currentRole, alumnus.company].map(filled).filter(Boolean).join(", ");
+  const work = [alumnus.currentRole, alumnus.company].map(tidyWork).filter(Boolean).join(", ");
   const place = tidyPlace(alumnus.location);
 
   return (

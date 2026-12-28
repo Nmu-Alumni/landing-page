@@ -25,6 +25,17 @@ export const tidyName = (name: string) => tidy(name, 3);
 /** "LAGOS,NIGERIA" becomes "Lagos, Nigeria"; short forms such as "FCT" or "UAE" stay as typed. */
 export const tidyPlace = (place: string | null) => tidy(filled(place), 4);
 
+/**
+ * Job titles and workplaces: only text typed wholly in capitals or wholly in small letters is
+ * changed, so "Kyc Auditor", "FMN" and "J&G" stay as typed.
+ */
+export const tidyWork = (work: string | null) => {
+  const text = filled(work);
+  const oneCase = text === text.toUpperCase() || text === text.toLowerCase();
+  if (!oneCase || !text.includes(" ")) return text.charAt(0).toUpperCase() + text.slice(1);
+  return tidy(text, 4).replace(/ (and|of|for|the|in)(?= )/gi, (word) => word.toLowerCase());
+};
+
 /** Empty string for blanks and for answers that mean "nothing to say". */
 export const filled = (text: string | null | undefined) => {
   const value = text?.trim() ?? "";
