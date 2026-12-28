@@ -1,8 +1,9 @@
 import layout from "../../styles/CommunityPages.module.css";
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Briefcase, ChevronLeft, ChevronRight, MapPin, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Search } from "lucide-react";
 import styles from "./Directory.module.css";
+import { filled, tidyName, tidyPlace } from "./displayText";
 import { DISCIPLINES } from "../../constants/Disciplines";
 import { directoryKeys, listDirectory, type AlumniDirectoryEntry, type DirectoryFilters } from "../../api/directory";
 import { retryUnlessClientError } from "../../api/mentorship";
@@ -187,46 +188,39 @@ const initials = (name: string) =>
     .map((part) => part[0].toUpperCase())
     .join("") || name.trim()[0]?.toUpperCase() || "?";
 
-/** Joins only the parts that are present, so no stray separators appear. */
-const joinParts = (parts: (string | null | undefined)[], separator: string) =>
-  parts.map((part) => part?.trim()).filter(Boolean).join(separator);
-
 const AlumnusCard = ({ alumnus }: { alumnus: AlumniDirectoryEntry }) => {
   const [photoFailed, setPhotoFailed] = useState(false);
-  const year = alumnus.graduationYear ? `'${String(alumnus.graduationYear).slice(-2)}` : null;
-  const programme = joinParts([alumnus.department, year], " · ");
-  const job = joinParts([alumnus.currentRole, alumnus.company], ", ");
-  const location = alumnus.location?.trim();
+  const name = tidyName(alumnus.fullName);
+  const course = filled(alumnus.department);
+  const work = [alumnus.currentRole, alumnus.company].map(filled).filter(Boolean).join(", ");
+  const place = tidyPlace(alumnus.location);
 
   return (
     <article className={styles.card} data-reveal>
-      <div className={styles.cardHeader}>
+      <div className={styles.cardMain}>
         {alumnus.avatarUrl && !photoFailed ? (
           <img
             src={alumnus.avatarUrl}
-            alt={alumnus.fullName}
+            alt=""
             className={styles.photo}
             loading="lazy"
             onError={() => setPhotoFailed(true)}
           />
         ) : (
-          <span className={styles.initials} aria-hidden="true">{initials(alumnus.fullName)}</span>
+          <span className={styles.initials} aria-hidden="true">{initials(name)}</span>
         )}
         <div className={styles.cardBody}>
-          <h3 className={styles.name}>{alumnus.fullName}</h3>
-          {programme && <p className={styles.discipline}>{programme}</p>}
+          <h2 className={styles.name}>{name}</h2>
+          {course && <p className={styles.course}>{course}</p>}
+          {work && <p className={styles.work}>{work}</p>}
         </div>
       </div>
-      {(job || location) && (
-        <div className={styles.details}>
-          {job && (
-            <p className={styles.role}>
-              <Briefcase size={15} aria-hidden="true" /> {job}
-            </p>
-          )}
-          {location && (
-            <p className={styles.location}>
-              <MapPin size={15} aria-hidden="true" /> {location}
+      {(alumnus.graduationYear || place) && (
+        <div className={styles.cardFoot}>
+          {alumnus.graduationYear && <p className={styles.year}>Class of {alumnus.graduationYear}</p>}
+          {place && (
+            <p className={styles.place}>
+              <MapPin size={15} aria-hidden="true" /> {place}
             </p>
           )}
         </div>
@@ -237,16 +231,15 @@ const AlumnusCard = ({ alumnus }: { alumnus: AlumniDirectoryEntry }) => {
 
 const SkeletonCard = () => (
   <div className={styles.card} aria-hidden="true">
-    <div className={styles.cardHeader}>
+    <div className={styles.cardMain}>
       <span className={`${styles.photo} ${styles.skeleton}`} />
-      <div className={styles.cardBody} style={{ flex: 1 }}>
-        <span className={`${styles.skeleton} ${styles.skeletonLine}`} style={{ width: "75%" }} />
-        <span className={`${styles.skeleton} ${styles.skeletonLine}`} style={{ width: "55%", height: "1.4rem", borderRadius: "999px" }} />
+      <div className={styles.cardBody}>
+        <span className={`${styles.skeleton} ${styles.skeletonLine}`} style={{ width: "80%" }} />
+        <span className={`${styles.skeleton} ${styles.skeletonLine}`} style={{ width: "60%" }} />
       </div>
     </div>
-    <div className={styles.details}>
-      <span className={`${styles.skeleton} ${styles.skeletonLine}`} style={{ width: "85%" }} />
-      <span className={`${styles.skeleton} ${styles.skeletonLine}`} style={{ width: "45%" }} />
+    <div className={styles.cardFoot}>
+      <span className={`${styles.skeleton} ${styles.skeletonLine}`} style={{ width: "35%", margin: 0 }} />
     </div>
   </div>
 );
