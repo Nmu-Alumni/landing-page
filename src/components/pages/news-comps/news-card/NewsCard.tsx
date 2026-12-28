@@ -9,7 +9,7 @@ const NewsCard = ({ article }: { article: PostSummary }) => {
   const date = postDate(article.publishedAt);
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-reveal>
       <Link to={path} className={styles.imageLink} tabIndex={-1} aria-hidden="true">
         <PostImage src={article.coverImageUrl} />
         <span className={styles.badge}>{postCategories[article.category]}</span>

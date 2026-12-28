@@ -48,12 +48,10 @@
   display: grid;
   grid-template-columns: 1fr;
   background-color: var(--card);
-  border-radius: calc(var(--radius) * 1.5);
-  overflow: hidden;
-  border: 1px solid var(--muted);
-  border-top: 4px solid var(--accent);
-  box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 12px;
+  border-radius: 24px;
+  box-shadow: 0 2px 3px -2px rgba(10, 37, 64, 0.14);
+  transition: transform 0.45s cubic-bezier(.2, .7, .2, 1), box-shadow 0.45s ease;
   scroll-margin-top: 96px;
 }
 
@@ -76,6 +74,7 @@
   position: relative;
   height: 300px;
   background: var(--muted);
+  border-radius: 14px;
   overflow: hidden;
 }
 
@@ -93,7 +92,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  transition: transform 0.5s ease;
+  transition: transform 0.8s cubic-bezier(.2, .7, .2, 1);
 }
 
 .card:hover .img {
@@ -124,21 +123,14 @@
   align-items: center;
   gap: 0.4rem;
   color: #876a1f;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.875rem;
+  font-weight: 600;
   margin-bottom: 0.85rem;
 }
 
 .month {
   color: var(--muted-foreground);
   font-weight: 600;
-}
-
-.month::before {
-  content: "·";
-  margin-right: 0.4rem;
 }
 
 .name {

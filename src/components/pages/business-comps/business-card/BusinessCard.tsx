@@ -18,7 +18,7 @@ const BusinessCard = ({ business, categoryLabel }: Props) => {
   const description = business.description?.trim();
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-reveal>
       <div className={styles.coverWrap} aria-hidden="true">
         <Building2 size={36} />
         {business.coverImage && (

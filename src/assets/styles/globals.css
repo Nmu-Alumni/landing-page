@@ -176,3 +176,24 @@ input::placeholder, textarea::placeholder { color: #8a96a4; }
 .rounded-theme {
   border-radius: var(--radius);
 }
+
+/* ====================== Motion ====================== */
+/* data-reveal: fades up when scrolled into view (useReveal). data-enter: plays once when the page opens. */
+.motion [data-reveal]:not([data-shown]) { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-reveal][data-shown=""] {
+    animation: site-rise .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-enter] {
+    animation: site-rise .9s cubic-bezier(.2, .7, .2, 1) calc(var(--enter-delay, 0ms) - var(--enter-elapsed, 0ms)) backwards;
+  }
+  [data-enter="photo"] { animation-name: site-settle; animation-duration: 2.6s; }
+}
+
+@keyframes site-rise {
+  from { opacity: 0; translate: 0 28px; }
+}
+@keyframes site-settle {
+  from { scale: 1.08; }
+}

@@ -116,6 +116,7 @@ const MembersPage = () => {
                 to={`/leadership/${m.id}`}
                 key={m.id}
                 className={styles.spotlightCard}
+                data-reveal
                 style={{ "--i": i } as React.CSSProperties}
               >
                 <div className={styles.spotlightRing}>

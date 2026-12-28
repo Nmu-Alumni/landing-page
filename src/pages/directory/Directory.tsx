@@ -199,7 +199,7 @@ const AlumnusCard = ({ alumnus }: { alumnus: AlumniDirectoryEntry }) => {
   const location = alumnus.location?.trim();
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-reveal>
       <div className={styles.cardHeader}>
         {alumnus.avatarUrl && !photoFailed ? (
           <img

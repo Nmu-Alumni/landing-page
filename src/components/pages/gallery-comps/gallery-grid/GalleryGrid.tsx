@@ -56,6 +56,7 @@ const GalleryGrid = ({ images }: Props) => {
             key={image.id}
             type="button"
             className={styles.tile}
+            data-reveal
             onClick={() => setActiveIndex(index)}
             aria-label={`View photo: ${image.caption}`}
           >

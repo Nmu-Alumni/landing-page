@@ -1,6 +1,6 @@
 import Loader from "../../../ui/loader/Loader";
 import { Link } from "react-router";
-import { Anchor, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { eventDate, eventKeys, eventTypes, listEvents, safeEventUrl } from "../../../../api/events";
 import { retryUnlessClientError } from "../../../../api/mentorship";
@@ -10,13 +10,12 @@ const filters = { when: "upcoming", page: 1, limit: 3 } as const;
 export default function UpcomingEvents() {
   const query = useQuery({ queryKey: eventKeys.list(filters), queryFn: () => listEvents(filters), retry: (count, error: Error) => retryUnlessClientError(count, error) });
   return <section className={styles.section}>
-    <div className={styles.motif} aria-hidden="true"><Anchor size={400} /></div>
     <div className={styles.container}>
-      <h2 className={styles.heading}>Reunions, Seminars &amp; Maritime Summits</h2>
+      <h2 className={styles.heading} data-reveal>Reunions, Seminars &amp; Maritime Summits</h2>
       {query.isPending && <Loader label="Loading upcoming events..." />}
       {query.isError && <p role="alert">{query.error.message} <button onClick={() => void query.refetch()}>Try again</button></p>}
       {query.isSuccess && !query.data.events.length && <p className={styles.none}>There are no upcoming events.</p>}
-      <div className={styles.grid}>{query.data?.events.map(event => <div key={event._id} className={styles.card}>
+      <div className={styles.grid}>{query.data?.events.map(event => <div key={event._id} className={styles.card} data-reveal>
         <div className={styles.imgWrap}>
           {safeEventUrl(event.coverImageUrl) && <img src={safeEventUrl(event.coverImageUrl)} alt={event.title} className={styles.img} loading="lazy" />}
           <div className={styles.dateBadge}>{eventDate(event.startDate)}</div>

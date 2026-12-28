@@ -18,9 +18,10 @@
 .sectionHeading h2 { font-family:"Poppins",sans-serif; font-size:clamp(28px,3.5vw,42px); font-weight:600; line-height:1.2; letter-spacing:-.035em; }
 .sectionHeading p { margin-top:16px; color:#4a5b6c; line-height:1.7; }
 .spotlightGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
-.spotlightCard { display:block; background:#fff; border:1px solid #dce2e7; padding:24px; text-decoration:none; color:var(--primary); transition:border-color .2s,box-shadow .2s; }
-.spotlightCard:hover { border-color:var(--accent); box-shadow:0 12px 28px rgba(10,37,64,.06); }
-.spotlightRing { aspect-ratio:4/3; background:#eef0ed; overflow:hidden; margin-bottom:22px; }
+.spotlightCard { display:block; background:#fff; border-radius:24px; box-shadow:0 2px 3px -2px rgba(10,37,64,.14); padding:12px 12px 24px; text-decoration:none; color:var(--primary); transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease; }
+.spotlightCard:hover,.card:hover { transform:translateY(-4px); box-shadow:0 16px 34px rgba(10,37,64,.1); }
+.spotlightCard > :not(.spotlightRing) { margin-inline:12px; }
+.spotlightRing { border-radius:14px; aspect-ratio:4/3; background:#eef0ed; overflow:hidden; margin-bottom:22px; }
 .spotlightImg { display:block; width:100%; height:100%; object-fit:contain; }
 .spotlightCard h3 { font-size:20px; font-weight:600; letter-spacing:-.025em; line-height:1.4; margin-bottom:8px; }
 .spotlightTitle { color:#876a1f; font-size:14px; line-height:1.6; margin-bottom:20px; }
@@ -41,12 +42,11 @@
 .meta { max-width:1280px; margin:0 auto; padding:24px 40px 0; font-size:13px; color:#4a5b6c; }
 .section { padding:28px 0 80px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr)); gap:28px; }
-.card { display:flex; flex-direction:column; background:#fff; border:1px solid #dce2e7; border-radius:4px; overflow:hidden; text-decoration:none; color:var(--primary); transition:border-color .2s,box-shadow .2s; }
-.card:hover { border-color:var(--accent); box-shadow:0 12px 28px rgba(10,37,64,.06); }
-.imageWrapper { position:relative; aspect-ratio:1; overflow:hidden; background:#eef0ed; }
+.card { display:flex; flex-direction:column; background:#fff; border:1px solid #dce2e7; border-radius:24px; padding:12px; text-decoration:none; color:var(--primary); transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease; }
+.imageWrapper { position:relative; border-radius:14px; aspect-ratio:1; overflow:hidden; background:#eef0ed; }
 .image { display:block; width:100%; height:100%; object-fit:cover; object-position:center 20%; }
-.cardBadge { position:absolute; top:12px; left:12px; padding:6px 10px; background:rgba(10,37,64,.88); color:#e6cf8f; border-radius:2px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
-.content { display:flex; flex-direction:column; flex:1; padding:22px; overflow-wrap:anywhere; }
+.cardBadge { position:absolute; top:12px; left:12px; padding:6px 10px; background:rgba(10,37,64,.88); color:#fff; border-radius:100px; font-size:12px; }
+.content { display:flex; flex-direction:column; flex:1; padding:20px 12px 12px; overflow-wrap:anywhere; }
 .name { font-size:20px; line-height:1.35; font-weight:600; letter-spacing:-.025em; margin-bottom:8px; }
 .role { color:#876a1f; font-size:13px; font-weight:600; line-height:1.6; margin-bottom:8px; }
 .profession { color:#4a5b6c; font-size:12px; line-height:1.6; margin-bottom:14px; }
@@ -63,7 +63,6 @@
   .facts dt { font-size:32px; }
   .spotlightSection { padding:40px 0; }
   .spotlightGrid { gap:16px; }
-  .spotlightCard { padding:16px; }
   .spotlightCard h3 { font-size:18px; }
   .meta { padding-left:20px; padding-right:20px; }
 }
@@ -77,4 +76,5 @@
   .facts > div { padding:20px 12px; }
   .facts dd { font-size:11px; }
 }
+@media(prefers-reduced-motion:reduce) { .card,.spotlightCard { transition:none; } .card:hover,.spotlightCard:hover { transform:none; } }
 .profileInitials { display:grid; place-items:center; width:100%; height:100%; aspect-ratio:1; background:#eef0ed; color:var(--primary); font:600 clamp(2rem,6vw,4rem)/1 "Poppins",sans-serif; }

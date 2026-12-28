@@ -8,7 +8,7 @@
 .hero h1 em { font-style:normal; color:#e6cf8f; }
 .heroInner > p { margin-top:28px; max-width:48ch; font-size:18px; line-height:1.7; color:rgba(255,255,255,.8); }
 .heroActions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
-.heroActions a { display:inline-flex; align-items:center; gap:12px; padding:14px 22px; border:1px solid rgba(255,255,255,.4); border-radius:4px; color:white; font-size:14px; font-weight:600; text-decoration:none; }
+.heroActions a { display:inline-flex; align-items:center; gap:12px; padding:14px 24px; border:1px solid rgba(255,255,255,.4); border-radius:28px; color:white; font-size:14px; font-weight:600; text-decoration:none; }
 .heroActions a:first-child { background:var(--accent); border-color:var(--accent); color:var(--primary); }
 .heroActions a:hover { border-color:#e6cf8f; }
 .heroPhoto { position:relative; margin:0; border-left:1px solid rgba(230,207,143,.5); padding-left:16px; }
@@ -27,12 +27,12 @@
 .listingSearchInput { width:100%; padding-left:42px; }
 .listingSelect { cursor:pointer; }
 .listingSelect:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
-.listingAction { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border:1px solid var(--accent); border-radius:4px; background:var(--accent); color:var(--primary); font-size:.875rem; font-weight:600; cursor:pointer; }
+.listingAction { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border:1px solid var(--accent); border-radius:28px; background:var(--accent); color:var(--primary); font-size:.875rem; font-weight:600; cursor:pointer; }
 .listingAction:hover { border-color:var(--primary); }
 .listingTab { display:inline-flex; align-items:center; gap:8px; padding:12px 14px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted-foreground); font-size:.875rem; font-weight:500; cursor:pointer; white-space:nowrap; }
 .listingTab:hover,.listingTab[aria-pressed="true"] { color:var(--primary); border-bottom-color:var(--accent); }
 .listingTab[aria-pressed="true"] { font-weight:600; }
-.listingCard { background:var(--card); border:1px solid var(--muted); border-top:2px solid var(--accent); border-radius:4px; overflow-wrap:anywhere; }
+.listingCard { background:var(--card); border:1px solid var(--muted); border-radius:24px; box-shadow:0 2px 3px -2px rgba(10,37,64,.14); overflow-wrap:anywhere; }
 @media(max-width:860px) {
   .hero { padding:104px 20px 0; }
   .heroGrid { grid-template-columns:1fr; gap:32px; }

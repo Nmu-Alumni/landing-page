@@ -1,0 +1,53 @@
+.section { padding: 5rem 0; background: #fff; overflow: hidden; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem; margin-bottom: 2rem; }
+.header h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; line-height: 1.2; color: var(--primary); }
+.header p { margin-top: 0.75rem; color: var(--muted-foreground); line-height: 1.6; }
+
+.controls { display: flex; gap: 0.5rem; }
+.controls button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--muted); border-radius: 50%; background: #fff; color: var(--primary);
+  transition: background-color .25s, color .25s, transform .25s;
+}
+.controls button:hover { background: var(--primary); color: #fff; }
+.controls button:active { transform: scale(.94); }
+.controls button:focus-visible, .card:focus-visible, .all:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* The row starts in line with the page and runs off the right edge. */
+.track {
+  --edge: max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem));
+  display: flex; gap: 1.25rem;
+  padding: 0.5rem var(--edge) 1.25rem;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.track li { flex: 0 0 min(300px, 76vw); scroll-snap-align: start; }
+
+.card {
+  display: block; height: 100%; padding: 12px 12px 22px;
+  border-radius: 24px; background: var(--background); color: var(--primary);
+  transition: background-color .35s ease, box-shadow .35s ease;
+}
+.card:hover { background: #fff; box-shadow: 0 0 0 1px var(--muted), 0 14px 32px rgba(10, 37, 64, .09); }
+.photo { display: block; aspect-ratio: 1; margin-bottom: 18px; border-radius: 14px; overflow: hidden; background: #e6ebf1; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.card:hover .photo img { transform: scale(1.04); }
+.card strong { display: block; padding: 0 10px; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.role { display: block; margin-top: 4px; padding: 0 10px; font-size: 0.9375rem; color: var(--muted-foreground); }
+
+.all {
+  display: inline-flex; margin-top: 1rem; padding: 0.75rem 1.5rem;
+  border: 1px solid var(--primary); border-radius: 28px; color: var(--primary); font-weight: 600; font-size: 0.9375rem;
+  transition: background-color .25s, color .25s;
+}
+.all:hover { background: var(--primary); color: #fff; }
+
+@media (max-width: 640px) { .section { padding: 3.5rem 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .controls button, .card, .photo img, .all { transition: none; }
+  .card:hover .photo img { transform: none; }
+}

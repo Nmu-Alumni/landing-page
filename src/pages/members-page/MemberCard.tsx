@@ -24,6 +24,7 @@ const MemberCard = ({
     <Link
       to={`/${member.category === "deputies" ? "deputy-directors" : "leadership"}/${member.id}`}
       className={styles.card}
+      data-reveal
       style={{ "--i": index } as React.CSSProperties}
     >
       <div className={styles.imageWrapper}>

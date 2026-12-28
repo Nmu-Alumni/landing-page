@@ -13,7 +13,7 @@
 .hero h1 em { font-style: normal; color: #e6cf8f; }
 .hero p { margin-top: 28px; max-width: 50ch; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
 .heroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.heroActions a { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.heroActions a { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 28px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .heroPrimary { background: var(--accent); color: var(--primary); }
 .heroPrimary:hover { background: #d8bb67; }
 .heroSecondary { color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); }

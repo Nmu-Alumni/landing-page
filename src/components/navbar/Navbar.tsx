@@ -8,7 +8,7 @@ import { Button } from "../ui/button/Button";
 import styles from "./Navbar.module.css";
 
 function NavbarContent({ pathname }: { pathname: string }) {
-  const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > 10);
+  const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > 40);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -24,7 +24,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     const onPointerDown = (event: PointerEvent) => {
       if (!navRef.current?.contains(event.target as Node)) closeMenu();
     };
@@ -40,7 +40,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
     <nav
       ref={navRef}
       aria-label="Main navigation"
-      className={`${styles.navbar} ${scrolled || mobileOpen || openGroup || pathname !== "/" ? styles.solid : ""}`}
+      className={`${styles.navbar} ${scrolled || mobileOpen || openGroup || pathname !== "/" ? styles.solid : ""} ${scrolled ? styles.floating : ""} ${mobileOpen ? styles.expanded : ""}`}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
       }}

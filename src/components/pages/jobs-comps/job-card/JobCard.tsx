@@ -74,7 +74,7 @@ const JobCard = ({ job }: Props) => {
   const contactEmail = safeEmail(job.contactEmail);
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-reveal>
       <div className={styles.header}>
         <div>
           <h3 className={styles.title}>{job.title}</h3>

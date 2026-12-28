@@ -3,6 +3,7 @@ import CallToAction from "../../components/pages/home-comps/call-to-action/CallT
 import FeaturedAlumni from "../../components/pages/home-comps/featured-alumni/FeaturedAlumni";
 import Hero from "../../components/pages/home-comps/hero/Hero";
 import Spotlight from "../../components/pages/home-comps/spotlight/Spotlight";
+import LeadersCarousel from "../../components/pages/home-comps/leaders-carousel/LeadersCarousel";
 import QuickLinks from "../../components/pages/home-comps/quick-links/QuickLinks";
 import UpcomingEvents from "../../components/pages/home-comps/upcoming-events/UpcomingEvents";
 
@@ -17,6 +18,7 @@ const Home = () => {
       <AboutNetwork />
       <Spotlight />
       {SHOW_FEATURED_ALUMNI && <FeaturedAlumni />}
+      <LeadersCarousel />
       <UpcomingEvents />
       <CallToAction />
     </div>

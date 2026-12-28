@@ -4,12 +4,16 @@
   justify-content: center;
   white-space: nowrap;
   border: none;
-  border-radius: 6px;
+  border-radius: 28px;
   font-size: 14px;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
   cursor: pointer;
   outline: none;
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .button:focus-visible {
@@ -95,13 +99,13 @@
 .sizeSm {
   height: 36px;
   padding: 0 12px;
-  border-radius: 6px;
+  border-radius: 28px;
 }
 
 .sizeLg {
   height: 44px;
   padding: 0 32px;
-  border-radius: 6px;
+  border-radius: 28px;
 }
 
 .sizeIcon {

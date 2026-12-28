@@ -3,9 +3,11 @@ import { useEffect } from "react";
 import styles from "./Layout.module.css";
 import { Navbar } from "../navbar/Navbar";
 import { Footer } from "../footer/Footer";
+import { useReveal } from "./useReveal";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
+  useReveal();
 
   useEffect(() => {
     if (!hash) {

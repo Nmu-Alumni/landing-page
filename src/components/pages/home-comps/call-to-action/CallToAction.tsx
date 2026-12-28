@@ -5,9 +5,7 @@ import { Button } from "../../../ui/button/Button";
 export default function CallToAction() {
   return (
     <section className={styles.section}>
-      <div className={styles.glow} aria-hidden="true" />
-
-      <div className={styles.container}>
+      <div className={styles.container} data-reveal>
         <h2 className={styles.heading}>
           Be Part of Nigeria's Maritime Future
         </h2>

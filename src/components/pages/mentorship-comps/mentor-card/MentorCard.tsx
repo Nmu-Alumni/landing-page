@@ -16,7 +16,7 @@ const MentorCard = ({ mentor, alreadyRequested, onRequest }: Props) => {
   const work = [mentor.role, mentor.company].filter(Boolean).join(", ");
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-reveal>
       <header className={styles.header}>
         {mentor.photo && !photoFailed ? (
           <img

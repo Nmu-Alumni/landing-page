@@ -15,7 +15,7 @@ export default function AboutNetwork() {
     <section className={styles.section}>
       <div className={styles.container}>
         {/* Left — text */}
-        <div className={styles.textCol}>
+        <div className={styles.textCol} data-reveal>
           <h2 className={styles.heading}>
             What the association does
           </h2>
@@ -48,8 +48,7 @@ export default function AboutNetwork() {
         </div>
 
         {/* Right — image */}
-        <div className={styles.imgCol}>
-          <div className={styles.imgDecor} />
+        <div className={styles.imgCol} data-reveal>
           <img
             src={aboutImg}
             alt="NMU graduation ceremony"

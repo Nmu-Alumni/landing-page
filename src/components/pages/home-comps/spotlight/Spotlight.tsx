@@ -26,7 +26,7 @@ export default function Spotlight() {
   return (
     <section className={styles.section} id="spotlight" ref={sectionRef} aria-labelledby="spotlight-heading">
       <div className={styles.container}>
-        <header className={styles.header}>
+        <header className={styles.header} data-reveal>
           <h2 id="spotlight-heading" className={styles.heading}>Recognizing Our Own</h2>
           <p className={styles.intro}>
             Each month we celebrate one alumnus and one cadet whose work and character reflect the best of NMU.
@@ -47,7 +47,7 @@ function SpotlightCard({ person, highlighted }: { person: SpotlightPerson; highl
   const label = `${person.type} of the Month`;
 
   return (
-    <article id={person.slug} className={`${styles.card} ${highlighted ? styles.highlighted : ""}`}>
+    <article id={person.slug} className={`${styles.card} ${highlighted ? styles.highlighted : ""}`} data-reveal>
       <div className={styles.media}>
         {!person.comingSoon && person.photo ? (
           <img src={person.photo} alt={person.photoAlt || person.name || label} className={styles.img} loading="lazy" />
