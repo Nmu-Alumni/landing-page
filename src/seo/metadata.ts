@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from "../constants/socialLinks";
 import socialPhoto from "../assets/images/gallery/gallery-14.jpg";
 import logo from "../assets/images/svg/Asset 7@2x.png";
 import { allMembers } from "../mockdata/membersData";
@@ -35,6 +36,7 @@ export const publicPages = [
       "@graph": [
         {
           "@type": "Organization",
+          sameAs: Object.values(SOCIAL_LINKS),
           "@id": organizationId,
           name: organizationName,
           alternateName: [siteName, "NMUAA"],

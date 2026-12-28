@@ -1,12 +1,11 @@
 import shared from "../aboutShared.module.css";
 import styles from "./ContactSection.module.css";
+import { SOCIAL_LINKS } from "../../../../constants/socialLinks";
 
 const channels = [
   { label: "Headquarters", value: "Nigeria Maritime University Alumni Association, Delta State, Nigeria" },
   { label: "Email", value: "info@nmuaa.org.ng", href: "mailto:info@nmuaa.org.ng" },
 ];
-
-const socials = ["X / Twitter", "LinkedIn", "Facebook", "Instagram"];
 
 const ContactSection = () => {
   return (
@@ -38,7 +37,9 @@ const ContactSection = () => {
             <div className={styles.follow}>
               <span>Follow us</span>
               <ul>
-                {socials.map((s) => <li key={s}><a href="#">{s}</a></li>)}
+                {Object.entries(SOCIAL_LINKS).map(([name, href]) => (
+                  <li key={name}><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>
+                ))}
               </ul>
             </div>
           </div>

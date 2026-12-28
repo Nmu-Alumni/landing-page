@@ -6,8 +6,14 @@ import styles from "./Footer.module.css";
 import facebookIcon from "../../assets/images/svg/facebook-icon.svg";
 import instaIcon from "../../assets/images/svg/inst-icon.svg";
 import flindlnIcon from "../../assets/images/svg/linkdkn.svg";
-import xIcon from "../../assets/images/svg/twitter-icon.svg";
 import logo from "../../assets/images/svg/logo-white.png";
+import { SOCIAL_LINKS } from "../../constants/socialLinks";
+
+const socials = [
+  { name: "Facebook", href: SOCIAL_LINKS.Facebook, icon: facebookIcon },
+  { name: "Instagram", href: SOCIAL_LINKS.Instagram, icon: instaIcon },
+  { name: "LinkedIn", href: SOCIAL_LINKS.LinkedIn, icon: flindlnIcon },
+];
 
 export function Footer() {
   return (
@@ -112,18 +118,11 @@ export function Footer() {
             <h3 className={styles.sectionTitle}>Connect With Us</h3>
 
             <div className={styles.socialContainer}>
-              <a href="#" className={styles.socialIcon}>
-                <img src={facebookIcon} alt="Facebook" />
-              </a>
-              <a href="#" className={styles.socialIcon}>
-                <img src={xIcon} alt="X (Twitter)" />
-              </a>
-              <a href="#" className={styles.socialIcon}>
-                <img src={instaIcon} alt="Instagram" />
-              </a>
-              <a href="#" className={styles.socialIcon}>
-                <img src={flindlnIcon} alt="LinkedIn" />
-              </a>
+              {socials.map(({ name, href, icon }) => (
+                <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={styles.socialIcon}>
+                  <img src={icon} alt={`NMU Alumni on ${name}`} />
+                </a>
+              ))}
             </div>
 
             <a
